@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample projects · AOC Digital Commerce</title>
+<meta name="description" content="Three fictional apps we built and tested to show our QA process: real scans, real Playwright tests and the bugs they caught.">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Manrope;src:url(../manrope-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(../manrope-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Manrope;src:url(../manrope-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{color-scheme:light;--navy:#0d3b2e;--teal:#34c99a;--tealdk:#0b7a5a;--soft:#eef5f1;--ink:#0d3b2e;--mut:#4a6358;--line:#d6e6de;--bad:#a33a22}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 Manrope,system-ui,sans-serif;color:var(--ink);background:#fff}
+a{color:var(--tealdk)}
+.top{background:var(--navy)}.top div{max-width:1180px;margin:auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.top strong{color:#fff;margin-right:auto;font-size:18px}.top a{color:#cfe8de;text-decoration:none;font-weight:700;font-size:14px}
+main{max-width:1180px;margin:auto;padding:36px 20px 70px}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.15;margin:0 0 10px}h2{font-size:28px;margin:4px 0 8px}h3{font-size:19px;margin:4px 0 8px}
+.lead{font-size:18px;color:var(--mut);max-width:46em}
+.notice{background:#fff6e0;border:1px solid #f0d9a0;border-radius:12px;padding:12px 16px;color:#5b4610;max-width:46em}
+.totals{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}.totals div,.stats div{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.totals b,.stats b{display:block;font-size:24px}
+.app{border-top:1px solid var(--line);padding:38px 0 8px;scroll-margin-top:10px}
+.head{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center}
+.head img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);box-shadow:0 10px 30px rgba(13,59,46,.12)}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--tealdk);margin:0}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.stats div{font-size:13px}.stats b{font-size:20px}
+.btn{display:inline-block;background:var(--teal);color:var(--navy);font-weight:800;padding:10px 16px;border-radius:10px;text-decoration:none;margin:6px 8px 0 0}
+.btn.alt{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin:24px 0 8px}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card.bug{background:#fff4f1;border-color:#f3cfc4}.card.bug .kicker{color:var(--bad)}
+.card p{margin:6px 0}
+.hid{list-style:none;padding:0;margin:10px 0}.hid li{display:flex;gap:10px;align-items:baseline;margin:7px 0}
+.hid span{flex:0 0 auto;font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;background:#dff3ea;color:var(--tealdk)}.hid span.miss{background:#fde7e1;color:var(--bad)}
+.note{font-size:14px;color:var(--mut)}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}summary{cursor:pointer;font-weight:800}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.ok{color:var(--tealdk);font-weight:800;white-space:nowrap}td.bad{color:var(--bad);font-weight:800;white-space:nowrap}
+pre{background:#f5f8f6;border:1px solid var(--line);border-radius:10px;padding:14px;overflow:auto;font:12.5px/1.5 ui-monospace,Menlo,monospace;max-height:480px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}.how div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.cta{background:var(--navy);color:#fff;border-radius:16px;padding:26px;margin-top:36px}.cta p{color:#cfe8de}
+@media (max-width:820px){.head,.grid,.how{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div class="top"><div><strong>AOC Digital Commerce</strong><a href="../index.html">← Back to AOC</a><a href="../qa-demo.html">Maple Bean demo</a><a href="../index.html#contact">Ask for a scan</a></div></div>
+<main>
+<p class="kicker">Sample projects</p>
+<h1>Three apps, scanned and tested</h1>
+<p class="lead">We had three small apps built, with problems hidden in them on purpose, then ran our process on them the way we would on yours: a read-only QA Discovery scan, then Playwright tests with real expected results.</p>
+<p class="notice"><b>These are not client projects.</b> The apps, companies and people are fictional, and nothing in them is real. They exist so you can see our work before talking to us.</p>
+<div class="totals"><div><b>3</b>apps</div><div><b>21/24</b>tests passed</div><div><b>3</b>bugs caught by tests</div><div><b>10 of 13</b>hidden issues found</div></div>
+<div class="how"><div><b>1. Scan</b><br>QA Discovery opens every page read-only and maps buttons, forms, uploads and risky actions, with accessibility checks.</div><div><b>2. Test</b><br>We write Playwright tests with the results the app should give: totals, validation, confirmations, offline, documents.</div><div><b>3. Report</b><br>What passed, what failed and why, plus what the tools missed, so nothing looks better than it is.</div></div>
+<p class="note">Recorded 2026-12-28 in Chromium. The scans missed 3 hidden issues: two fields labelled only by a placeholder, and a missing test ID on a button that only appears inside a dialog. We show those too.</p>
+
+<section class="app" id="brindlebill">
+  <div class="head"><img src="shots/brindlebill.jpg" width="720" height="450" alt="Home page of the Brindlebill sample app" loading="lazy">
+  <div><p class="kicker">Sample project · Invoicing for freelancers</p><h2>Brindlebill</h2><p>A small invoicing app: dashboard, invoice list with void and CSV export, invoice editor with HST, clients and settings.</p>
+  <div class="stats"><div><b>5</b>pages scanned</div><div><b>125</b>elements</div><div><b>19</b>scan findings</div><div><b>7/8</b>tests passed</div></div>
+  <p><a class="btn" href="brindlebill/index.html">Open the app</a><a class="btn alt" href="reports/brindlebill.html">QA Discovery report</a></p></div></div>
+  <div class="grid">
+    <div class="card bug"><p class="kicker">Bug the tests caught</p><h3>Discount applied after tax</h3><p><b>Where:</b> New invoice</p><p><b>Expected:</b> $100 line, 10% discount: total $101.70 (13% HST on $90)</p><p><b>Actual:</b> Total $103.00: HST was charged on the full $100</p></div>
+    <div class="card"><p class="kicker">Hidden issues · 2 of 4 found</p><ul class="hid"><li><span class="ok">QA Discovery</span>Low-contrast note under the revenue chart</li><li><span class="miss">Missed</span>Invoice search labelled only by its placeholder</li><li><span class="miss">Missed</span>Void button without a test ID (inside the invoice dialog)</li><li><span class="ok">Tests</span>Discount applied after tax</li></ul><p class="note"><b>Also found, not planted:</b> &quot;Data controls&quot; in the profile menu can only be found by its position on every page.</p></div>
+  </div>
+  <details><summary>Test results · 7 passed, 1 failed</summary><table><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>new invoice: 10% discount is applied before 13% HST</td><td class="bad">Failed · bug found</td></tr><tr><td>new invoice: due date before issue date is refused</td><td class="ok">Passed</td></tr><tr><td>void: asks first, &quot;No&quot; keeps the invoice, &quot;Yes&quot; voids it</td><td class="ok">Passed</td></tr><tr><td>delete client: refused while the client has unpaid invoices</td><td class="ok">Passed</td></tr><tr><td>export CSV: a real file with every invoice</td><td class="ok">Passed</td></tr><tr><td>sample invoice PDF opens and shows the total</td><td class="ok">Passed</td></tr><tr><td>logo upload: wrong type and files over 1 MB are refused</td><td class="ok">Passed</td></tr><tr><td>delete workspace: will not run until DELETE is typed; &quot;No&quot; keeps everything</td><td class="ok">Passed</td></tr></tbody></table></details>
+  <details><summary>Test code · brindlebill.spec.ts</summary><pre>// Brindlebill (fictional invoicing sample): completed tests written from the real DOM.
+import { test, expect } from &#x27;@playwright/test&#x27;;
+import fs from &#x27;node:fs&#x27;;
+import { readPdf } from &#x27;./support/pdf&#x27;;
+
+test.describe(&#x27;Brindlebill&#x27;, () =&gt; {
+  test(&#x27;new invoice: 10% discount is applied before 13% HST&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;brindlebill/new-invoice.html&#x27;);
+    await page.getByTestId(&#x27;invoice-client&#x27;).selectOption({ label: &#x27;Birchloop Press&#x27; });
+    await page.getByRole(&#x27;textbox&#x27;, { name: &#x27;Description&#x27; }).fill(&#x27;Logo refresh&#x27;);
+    await page.getByRole(&#x27;spinbutton&#x27;, { name: &#x27;Unit price (CAD)&#x27; }).fill(&#x27;100&#x27;);
+    await page.getByTestId(&#x27;invoice-discount&#x27;).fill(&#x27;10&#x27;);
+    // $100 - 10% = $90; HST 13% of $90 = $11.70; total $101.70
+    await expect(page.getByRole(&#x27;main&#x27;)).toContainText(/Total CAD\s*\$101\.70/);
+  });
+
+  test(&#x27;new invoice: due date before issue date is refused&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;brindlebill/new-invoice.html&#x27;);
+    await page.getByTestId(&#x27;invoice-client&#x27;).selectOption({ label: &#x27;Birchloop Press&#x27; });
+    await page.getByRole(&#x27;textbox&#x27;, { name: &#x27;Description&#x27; }).fill(&#x27;Logo refresh&#x27;);
+    await page.getByRole(&#x27;spinbutton&#x27;, { name: &#x27;Unit price (CAD)&#x27; }).fill(&#x27;100&#x27;);
+    await page.getByTestId(&#x27;issue-date&#x27;).fill(&#x27;2027-02-10&#x27;);
+    await page.getByTestId(&#x27;due-date&#x27;).fill(&#x27;2027-02-01&#x27;);
+    await page.getByTestId(&#x27;save-draft&#x27;).click();
+    await expect(page.getByText(/due date/i).locator(&#x27;visible=true&#x27;).last()).toBeVisible();
+    await page.goto(&#x27;brindlebill/invoices.html&#x27;);
+    await expect(page.getByRole(&#x27;button&#x27;, { name: /^Draft \(1\)$/ })).toBeVisible();
+  });
+
+  test(&#x27;void: asks first, &quot;No&quot; keeps the invoice, &quot;Yes&quot; voids it&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;brindlebill/invoices.html&#x27;);
+    await page.getByTestId(&#x27;view-inv-1042&#x27;).click();
+    const view = page.getByRole(&#x27;dialog&#x27;, { name: &#x27;INV-1042&#x27; });
+    await view.getByRole(&#x27;button&#x27;, { name: &#x27;Void&#x27; }).click();
+    let confirm = page.locator(&#x27;dialog#confirm&#x27;);
+    await expect(confirm).toBeVisible();
+    await confirm.getByRole(&#x27;button&#x27;, { name: /no|keep|cancel|back/i }).first().click();
+    await expect(page.getByRole(&#x27;row&#x27;, { name: /INV-1042/ })).toContainText(&#x27;Sent&#x27;);
+    await page.getByTestId(&#x27;view-inv-1042&#x27;).click();
+    await view.getByRole(&#x27;button&#x27;, { name: &#x27;Void&#x27; }).click();
+    await confirm.getByRole(&#x27;button&#x27;, { name: /^void/i }).click();
+    await expect(page.getByRole(&#x27;row&#x27;, { name: /INV-1042/ })).toContainText(&#x27;Void&#x27;);
+  });
+
+  test(&#x27;delete client: refused while the client has unpaid invoices&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;brindlebill/clients.html&#x27;);
+    await page.getByRole(&#x27;button&#x27;, { name: &#x27;Delete client Birchloop Press&#x27; }).click();
+    await expect(page.getByText(&#x27;Cannot delete this client. Resolve unpaid or draft invoices first: INV-1042.&#x27;)).toBeVisible();
+    await page.goto(&#x27;brindlebill/clients.html&#x27;);
+    await expect(page.getByRole(&#x27;button&#x27;, { name: &#x27;Delete client Birchloop Press&#x27; })).toBeVisible();
+  });
+
+  test(&#x27;export CSV: a real file with every invoice&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;brindlebill/invoices.html&#x27;);
+    const [dl] = await Promise.all([page.waitForEvent(&#x27;download&#x27;), page.getByTestId(&#x27;export-csv&#x27;).click()]);
+    expect(dl.suggestedFilename()).toMatch(/\.csv$/);
+    const rows = fs.readFileSync(await dl.path(), &#x27;utf8&#x27;).trim().split(/\r?\n/);
+    expect(rows.length).toBe(11); // header + 10 invoices
+    expect(rows.join(&#x27;\n&#x27;)).toContain(&#x27;INV-1042&#x27;);
+  });
+
+  test(&#x27;sample invoice PDF opens and shows the total&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;brindlebill/settings.html&#x27;);
+    const [dl] = await Promise.all([page.waitForEvent(&#x27;download&#x27;), page.getByRole(&#x27;link&#x27;, { name: &#x27;Download sample invoice PDF&#x27; }).click()]);
+    const pdf = await readPdf(fs.readFileSync(await dl.path()));
+    expect(pdf.text).toContain(&#x27;Invoice INV-1042&#x27;);
+    expect(pdf.text).toContain(&#x27;2,090.50&#x27;);
+  });
+
+  test(&#x27;logo upload: wrong type and files over 1 MB are refused&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;brindlebill/settings.html&#x27;);
+    const input = page.getByTestId(&#x27;business-logo&#x27;);
+    await input.setInputFiles({ name: &#x27;logo.txt&#x27;, mimeType: &#x27;text/plain&#x27;, buffer: Buffer.from(&#x27;not an image&#x27;) });
+    await expect(page.getByText(&#x27;Choose PNG or SVG.&#x27;)).toBeVisible();
+    const big = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(1_200_000)]);
+    await input.setInputFiles({ name: &#x27;big.png&#x27;, mimeType: &#x27;image/png&#x27;, buffer: big });
+    await expect(page.getByText(/1 MB/).locator(&#x27;visible=true&#x27;).last()).toBeVisible();
+  });
+
+  test(&#x27;delete workspace: will not run until DELETE is typed; &quot;No&quot; keeps everything&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;brindlebill/settings.html&#x27;);
+    await page.getByTestId(&#x27;delete-workspace&#x27;).click();
+    const confirm = page.getByRole(&#x27;dialog&#x27;, { name: &#x27;Delete workspace?&#x27; });
+    await confirm.getByRole(&#x27;button&#x27;, { name: &#x27;Delete workspace&#x27; }).click();
+    await expect(confirm).toBeVisible();
+    await expect(confirm.getByRole(&#x27;textbox&#x27;, { name: &#x27;Type DELETE to erase this workspace&#x27; })).toHaveAttribute(&#x27;aria-invalid&#x27;, &#x27;true&#x27;);
+    await confirm.getByRole(&#x27;button&#x27;, { name: &#x27;No, go back&#x27; }).click();
+    await page.reload();
+    await expect(page.getByRole(&#x27;textbox&#x27;, { name: &#x27;Business name&#x27; })).toHaveValue(&#x27;Tidepaper Studio&#x27;);
+  });
+});
+</pre></details>
+</section>
+<section class="app" id="willowwake-physio">
+  <div class="head"><img src="shots/willowwake-physio.jpg" width="720" height="450" alt="Home page of the Willowwake Physio sample app" loading="lazy">
+  <div><p class="kicker">Sample project · Clinic booking</p><h2>Willowwake Physio</h2><p>A physiotherapy clinic: services, a four-step booking with a calendar, appointments with a 24-hour cancellation fee, and intake forms.</p>
+  <div class="stats"><div><b>7</b>pages scanned</div><div><b>108</b>elements</div><div><b>17</b>scan findings</div><div><b>6/7</b>tests passed</div></div>
+  <p><a class="btn" href="willowwake-physio/index.html">Open the app</a><a class="btn alt" href="reports/willowwake-physio.html">QA Discovery report</a></p></div></div>
+  <div class="grid">
+    <div class="card bug"><p class="kicker">Bug the tests caught</p><h3>Past time slots can be booked today</h3><p><b>Where:</b> Book a visit, step 2</p><p><b>Expected:</b> At 13:30, the 09:00 slot is disabled</p><p><b>Actual:</b> 09:00 can still be picked and confirmed</p></div>
+    <div class="card"><p class="kicker">Hidden issues · 4 of 4 found</p><ul class="hid"><li><span class="ok">QA Discovery</span>Low-contrast hint in the location card</li><li><span class="ok">QA Discovery</span>Map illustration without a text alternative</li><li><span class="ok">QA Discovery</span>Three &quot;Book a visit&quot; links with the same name</li><li><span class="ok">Tests</span>Past time slots bookable today</li></ul><p class="note"><b>Also found, not planted:</b> &quot;Reschedule&quot; and &quot;Cancel appointment&quot; repeat with the same names on each card, so tests can only find them by position. QA Discovery also did not flag &quot;Cancel appointment&quot; as a critical action: a gap we noted for the tool.</p></div>
+  </div>
+  <details><summary>Test results · 6 passed, 1 failed</summary><table><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>booking: times that already passed today cannot be chosen</td><td class="bad">Failed · bug found</td></tr><tr><td>booking: details are checked before review</td><td class="ok">Passed</td></tr><tr><td>booking: a complete booking appears under upcoming appointments</td><td class="ok">Passed</td></tr><tr><td>booking offline: clear message, nothing lost, one booking after reconnecting</td><td class="ok">Passed</td></tr><tr><td>cancel within 24 hours: policy and $35 fee are shown, &quot;No&quot; keeps it</td><td class="ok">Passed</td></tr><tr><td>pre-visit form PDF opens and is the intake form</td><td class="ok">Passed</td></tr><tr><td>form upload: wrong type, empty and corrupt PDFs are refused; a valid PDF is listed and removable</td><td class="ok">Passed</td></tr></tbody></table></details>
+  <details><summary>Test code · willowwake.spec.ts</summary><pre>// Willowwake Physio (fictional clinic booking sample): completed tests written from the real DOM.
+// The clock is fixed to Mon Dec 28, 2026, 13:30 Toronto time so &quot;today&quot; and &quot;within 24 hours&quot; are stable.
+import { test, expect, Page } from &#x27;@playwright/test&#x27;;
+import fs from &#x27;node:fs&#x27;;
+import { readPdf } from &#x27;./support/pdf&#x27;;
+
+test.use({ timezoneId: &#x27;America/Toronto&#x27;, locale: &#x27;en-CA&#x27; });
+test.beforeEach(async ({ page }) =&gt; {
+  await page.clock.install({ time: new Date(&#x27;2026-12-28T13:30:00-05:00&#x27;) });
+});
+
+async function toDetails(page: Page, day = &#x27;Dec 29, 2026&#x27;, slot = &#x27;slot-10-00&#x27;) {
+  await page.goto(&#x27;willowwake-physio/book.html&#x27;);
+  await page.getByTestId(&#x27;choose-service-1&#x27;).check();
+  await page.getByTestId(&#x27;next-step&#x27;).click();
+  await page.getByRole(&#x27;button&#x27;, { name: day }).click();
+  await page.getByTestId(slot).click();
+  await page.getByTestId(&#x27;next-step&#x27;).click();
+}
+async function fillDetails(page: Page) {
+  await page.getByTestId(&#x27;patient-name&#x27;).fill(&#x27;Robin Testwell&#x27;);
+  await page.getByTestId(&#x27;contact-email&#x27;).fill(&#x27;robin@example.com&#x27;);
+  await page.getByTestId(&#x27;mobile-number&#x27;).fill(&#x27;416-555-0145&#x27;);
+  await page.getByRole(&#x27;textbox&#x27;, { name: &#x27;Date of birth&#x27; }).fill(&#x27;1990-04-12&#x27;);
+  await page.getByTestId(&#x27;booking-consent&#x27;).check();
+}
+
+test.describe(&#x27;Willowwake Physio&#x27;, () =&gt; {
+  test(&#x27;booking: times that already passed today cannot be chosen&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;willowwake-physio/book.html&#x27;);
+    await page.getByTestId(&#x27;next-step&#x27;).click();
+    await page.getByRole(&#x27;button&#x27;, { name: &#x27;Dec 28, 2026&#x27; }).click();
+    // It is 13:30, so 09:00 is in the past
+    await expect(page.getByTestId(&#x27;slot-09-00&#x27;)).toBeDisabled();
+  });
+
+  test(&#x27;booking: details are checked before review&#x27;, async ({ page }) =&gt; {
+    await toDetails(page);
+    await page.getByTestId(&#x27;next-step&#x27;).click();
+    await expect(page.getByTestId(&#x27;patient-name&#x27;)).toHaveAttribute(&#x27;aria-invalid&#x27;, &#x27;true&#x27;);
+    await page.getByTestId(&#x27;mobile-number&#x27;).fill(&#x27;call me&#x27;);
+    await page.getByTestId(&#x27;next-step&#x27;).click();
+    await expect(page.getByText(&#x27;Enter a ten-digit Canadian phone number.&#x27;)).toBeVisible();
+  });
+
+  test(&#x27;booking: a complete booking appears under upcoming appointments&#x27;, async ({ page }) =&gt; {
+    await toDetails(page);
+    await fillDetails(page);
+    await page.getByTestId(&#x27;next-step&#x27;).click();
+    await page.getByTestId(&#x27;confirm-booking&#x27;).click();
+    await page.getByRole(&#x27;dialog&#x27;, { name: &#x27;Confirm this visit?&#x27; }).getByRole(&#x27;button&#x27;, { name: &#x27;Confirm visit&#x27; }).click();
+    await expect(page.getByRole(&#x27;heading&#x27;, { name: &#x27;Visit booked&#x27; })).toBeVisible();
+    await page.goto(&#x27;willowwake-physio/appointments.html&#x27;);
+    await expect(page.getByRole(&#x27;button&#x27;, { name: &#x27;Upcoming (3)&#x27; })).toBeVisible();
+    await expect(page.getByText(/Dec 29, 2026 at 10:00/)).toBeVisible();
+  });
+
+  test(&#x27;booking offline: clear message, nothing lost, one booking after reconnecting&#x27;, async ({ page, context }) =&gt; {
+    await toDetails(page);
+    await fillDetails(page);
+    await page.getByTestId(&#x27;next-step&#x27;).click();
+    await context.setOffline(true);
+    await page.getByTestId(&#x27;confirm-booking&#x27;).click();
+    await expect(page.getByText(/offline/i).locator(&#x27;visible=true&#x27;).first()).toBeVisible();
+    await expect(page.getByRole(&#x27;heading&#x27;, { name: &#x27;Review your visit&#x27; })).toBeVisible();
+    await context.setOffline(false);
+    await page.getByTestId(&#x27;confirm-booking&#x27;).click();
+    await page.getByRole(&#x27;dialog&#x27;, { name: &#x27;Confirm this visit?&#x27; }).getByRole(&#x27;button&#x27;, { name: &#x27;Confirm visit&#x27; }).click();
+    await expect(page.getByRole(&#x27;heading&#x27;, { name: &#x27;Visit booked&#x27; })).toBeVisible();
+    await page.goto(&#x27;willowwake-physio/appointments.html&#x27;);
+    await expect(page.getByRole(&#x27;button&#x27;, { name: &#x27;Upcoming (3)&#x27; })).toBeVisible();
+  });
+
+  test(&#x27;cancel within 24 hours: policy and $35 fee are shown, &quot;No&quot; keeps it&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;willowwake-physio/appointments.html&#x27;);
+    const today = page.getByRole(&#x27;article&#x27;).filter({ hasText: &#x27;Dec 28, 2026 at 14:00&#x27; });
+    await today.getByRole(&#x27;button&#x27;, { name: &#x27;Cancel appointment&#x27; }).click();
+    const confirm = page.locator(&#x27;dialog#confirm&#x27;);
+    await expect(confirm).toContainText(&#x27;$35&#x27;);
+    await confirm.getByRole(&#x27;button&#x27;, { name: /no|keep|back/i }).first().click();
+    await expect(page.getByRole(&#x27;button&#x27;, { name: &#x27;Upcoming (2)&#x27; })).toBeVisible();
+  });
+
+  test(&#x27;pre-visit form PDF opens and is the intake form&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;willowwake-physio/forms.html&#x27;);
+    const [dl] = await Promise.all([page.waitForEvent(&#x27;download&#x27;), page.getByTestId(&#x27;download-form&#x27;).click()]);
+    const pdf = await readPdf(fs.readFileSync(await dl.path()));
+    expect(pdf.text).toContain(&#x27;Pre-visit intake form&#x27;);
+  });
+
+  test(&#x27;form upload: wrong type, empty and corrupt PDFs are refused; a valid PDF is listed and removable&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;willowwake-physio/forms.html&#x27;);
+    const up = async (name: string, mime: string, buf: Buffer) =&gt; {
+      await page.getByTestId(&#x27;upload-document&#x27;).setInputFiles({ name, mimeType: mime, buffer: buf });
+      await page.getByTestId(&#x27;submit-document&#x27;).click();
+    };
+    const pdf = fs.readFileSync(&#x27;/home/claude/samples-work/samples/willowwake-physio/assets/willowwake-intake.pdf&#x27;);
+    await up(&#x27;notes.txt&#x27;, &#x27;text/plain&#x27;, Buffer.from(&#x27;hello&#x27;));
+    await expect(page.getByText(/PDF/).and(page.locator(&#x27;[role=alert], .error, .field-error&#x27;)).first()).toBeVisible();
+    await up(&#x27;empty.pdf&#x27;, &#x27;application/pdf&#x27;, Buffer.alloc(0));
+    await expect(page.getByText(/empty/i).locator(&#x27;visible=true&#x27;).first()).toBeVisible();
+    await up(&#x27;broken.pdf&#x27;, &#x27;application/pdf&#x27;, Buffer.from(&#x27;%PDF-1.4 broken&#x27;));
+    await expect(page.getByText(/could not be read|corrupt|damaged/i).locator(&#x27;visible=true&#x27;).first()).toBeVisible();
+    await up(&#x27;intake-robin.pdf&#x27;, &#x27;application/pdf&#x27;, pdf);
+    const list = page.getByRole(&#x27;main&#x27;);
+    await expect(list.getByText(&#x27;intake-robin.pdf&#x27;)).toBeVisible();
+    await page.getByRole(&#x27;button&#x27;, { name: &#x27;Remove intake-robin.pdf&#x27; }).click();
+    const confirm = page.getByRole(&#x27;dialog&#x27;, { name: &#x27;Remove this file?&#x27; });
+    await confirm.getByRole(&#x27;button&#x27;, { name: /remove/i }).click();
+    await expect(list.getByText(&#x27;intake-robin.pdf&#x27;)).toBeHidden();
+  });
+});
+</pre></details>
+</section>
+<section class="app" id="pedal-co">
+  <div class="head"><img src="shots/pedal-co.jpg" width="720" height="450" alt="Home page of the Pedal &amp; Co sample app" loading="lazy">
+  <div><p class="kicker">Sample project · City bike rentals</p><h2>Pedal &amp; Co</h2><p>A bike rental shop: fleet with filters, checkout with extras, promo code and HST, rentals with extend and refund, and a waiver upload.</p>
+  <div class="stats"><div><b>5</b>pages scanned</div><div><b>80</b>elements</div><div><b>11</b>scan findings</div><div><b>8/9</b>tests passed</div></div>
+  <p><a class="btn" href="pedal-co/index.html">Open the app</a><a class="btn alt" href="reports/pedal-co.html">QA Discovery report</a></p></div></div>
+  <div class="grid">
+    <div class="card bug"><p class="kicker">Bug the tests caught</p><h3>Promo code stacks when applied twice</h3><p><b>Where:</b> Checkout</p><p><b>Expected:</b> RIDE10 twice: total $9.15 (10% off once)</p><p><b>Actual:</b> Total $8.24: 10% was taken off twice</p></div>
+    <div class="card"><p class="kicker">Hidden issues · 4 of 5 found</p><ul class="hid"><li><span class="ok">QA Discovery</span>Low-contrast full-day hint</li><li><span class="miss">Missed</span>Promo code field without a label</li><li><span class="ok">QA Discovery</span>&quot;Add to booking&quot; buttons with the same name</li><li><span class="ok">QA Discovery</span>Delete account without a test ID</li><li><span class="ok">Tests</span>Promo code stacks when applied twice</li></ul><p class="note"><b>Also found, not planted:</b> &quot;Data controls&quot; in the profile menu can only be found by its position on every page.</p></div>
+  </div>
+  <details><summary>Test results · 8 passed, 1 failed</summary><table><thead><tr><th>Test</th><th>Result</th></tr></thead><tbody><tr><td>promo RIDE10 gives 10% once, even if Apply is pressed twice</td><td class="bad">Failed · bug found</td></tr><tr><td>promo RIDE10 applied once: correct total</td><td class="ok">Passed</td></tr><tr><td>duration and extras update the total</td><td class="ok">Passed</td></tr><tr><td>pay and reserve: asks first, and a double click creates one rental</td><td class="ok">Passed</td></tr><tr><td>pay offline: clear message, card name kept, no rental until back online</td><td class="ok">Passed</td></tr><tr><td>extend rental +1 hour recalculates the price</td><td class="ok">Passed</td></tr><tr><td>request refund: a reason is required; &quot;No&quot; changes nothing</td><td class="ok">Passed</td></tr><tr><td>delete account asks first; &quot;No&quot; keeps the account</td><td class="ok">Passed</td></tr><tr><td>waiver: PDF opens; a wrong file type is refused and a JPG is accepted</td><td class="ok">Passed</td></tr></tbody></table></details>
+  <details><summary>Test code · pedalco.spec.ts</summary><pre>// Pedal &amp; Co (fictional bike rental sample): completed tests written from the real DOM.
+import { test, expect, Page } from &#x27;@playwright/test&#x27;;
+import fs from &#x27;node:fs&#x27;;
+import { readPdf } from &#x27;./support/pdf&#x27;;
+
+test.use({ timezoneId: &#x27;America/Toronto&#x27;, locale: &#x27;en-CA&#x27; });
+test.beforeEach(async ({ page }) =&gt; {
+  await page.clock.install({ time: new Date(&#x27;2026-12-28T13:30:00-05:00&#x27;) });
+});
+
+async function bookQuayRunner(page: Page) {
+  await page.goto(&#x27;pedal-co/bikes.html&#x27;);
+  await page.getByTestId(&#x27;add-bike-0&#x27;).click();
+  await expect(page.getByText(&#x27;Bike added.&#x27;)).toBeVisible();
+  await page.goto(&#x27;pedal-co/checkout.html&#x27;);
+  await expect(page.getByText(&#x27;Quay Runner&#x27;)).toBeVisible();
+}
+const total = (page: Page) =&gt; page.getByRole(&#x27;main&#x27;);
+
+test.describe(&#x27;Pedal &amp; Co&#x27;, () =&gt; {
+  test(&#x27;promo RIDE10 gives 10% once, even if Apply is pressed twice&#x27;, async ({ page }) =&gt; {
+    await bookQuayRunner(page);
+    await page.getByTestId(&#x27;promo-code&#x27;).fill(&#x27;RIDE10&#x27;);
+    await page.getByTestId(&#x27;apply-promo&#x27;).click();
+    await page.getByTestId(&#x27;apply-promo&#x27;).click();
+    // $9.00 - 10% = $8.10; HST 13% = $1.05; total $9.15
+    await expect(total(page)).toContainText(/Total CAD\s*\$9\.15/);
+  });
+
+  test(&#x27;promo RIDE10 applied once: correct total&#x27;, async ({ page }) =&gt; {
+    await bookQuayRunner(page);
+    await page.getByTestId(&#x27;promo-code&#x27;).fill(&#x27;RIDE10&#x27;);
+    await page.getByTestId(&#x27;apply-promo&#x27;).click();
+    await expect(total(page)).toContainText(/Total CAD\s*\$9\.15/);
+  });
+
+  test(&#x27;duration and extras update the total&#x27;, async ({ page }) =&gt; {
+    await bookQuayRunner(page);
+    await page.getByTestId(&#x27;rental-duration&#x27;).selectOption({ label: &#x27;2 hours&#x27; });
+    await page.getByTestId(&#x27;extra-helmet&#x27;).check();
+    // bikes $18.00 + helmet $3.00 = $21.00; HST $2.73; total $23.73
+    await expect(total(page)).toContainText(/Total CAD\s*\$23\.73/);
+  });
+
+  test(&#x27;pay and reserve: asks first, and a double click creates one rental&#x27;, async ({ page }) =&gt; {
+    await bookQuayRunner(page);
+    await page.getByRole(&#x27;button&#x27;, { name: &#x27;Fill sample details&#x27; }).click();
+    const confirm = page.getByRole(&#x27;dialog&#x27;, { name: &#x27;Confirm reservation?&#x27; });
+    await page.getByTestId(&#x27;pay-reserve&#x27;).click();
+    await confirm.getByRole(&#x27;button&#x27;, { name: &#x27;Pay and reserve&#x27; }).dblclick();
+    await expect(confirm).toBeHidden();
+    await page.goto(&#x27;pedal-co/rentals.html&#x27;);
+    await expect(page.getByRole(&#x27;button&#x27;, { name: &#x27;Active (2)&#x27; })).toBeVisible();
+  });
+
+  test(&#x27;pay offline: clear message, card name kept, no rental until back online&#x27;, async ({ page, context }) =&gt; {
+    await bookQuayRunner(page);
+    await page.getByRole(&#x27;button&#x27;, { name: &#x27;Fill sample details&#x27; }).click();
+    const name = await page.getByRole(&#x27;textbox&#x27;, { name: &#x27;Name on card&#x27; }).inputValue();
+    await context.setOffline(true);
+    await page.getByTestId(&#x27;pay-reserve&#x27;).click();
+    await expect(page.getByText(/offline/i).locator(&#x27;visible=true&#x27;).first()).toBeVisible();
+    await expect(page.getByRole(&#x27;textbox&#x27;, { name: &#x27;Name on card&#x27; })).toHaveValue(name);
+    await context.setOffline(false);
+    await page.goto(&#x27;pedal-co/rentals.html&#x27;);
+    await expect(page.getByRole(&#x27;button&#x27;, { name: &#x27;Active (1)&#x27; })).toBeVisible();
+  });
+
+  test(&#x27;extend rental +1 hour recalculates the price&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;pedal-co/rentals.html&#x27;);
+    await page.getByTestId(&#x27;extend-rental&#x27;).click();
+    const confirm = page.locator(&#x27;dialog[open]&#x27;);
+    if (await confirm.count()) await confirm.getByRole(&#x27;button&#x27;, { name: /extend|yes|confirm/i }).first().click();
+    // 3 h at $9.00 = $30.51 with HST; 4 h = $36.00 + HST = $40.68
+    await expect(page.getByText(/4 h · \$40\.68/)).toBeVisible();
+  });
+
+  test(&#x27;request refund: a reason is required; &quot;No&quot; changes nothing&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;pedal-co/rentals.html&#x27;);
+    await page.getByTestId(&#x27;request-refund&#x27;).click();
+    const confirm = page.locator(&#x27;dialog[open]&#x27;);
+    await expect(confirm).toBeVisible();
+    await confirm.getByRole(&#x27;button&#x27;, { name: /request|submit|send/i }).first().click();
+    await expect(confirm).toBeVisible();
+    await confirm.getByRole(&#x27;button&#x27;, { name: /no|back|keep/i }).first().click();
+    await expect(page.getByText(&#x27;Riding&#x27;)).toBeVisible();
+  });
+
+  test(&#x27;delete account asks first; &quot;No&quot; keeps the account&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;pedal-co/rentals.html&#x27;);
+    await page.getByRole(&#x27;button&#x27;, { name: &#x27;Delete account&#x27; }).click();
+    const confirm = page.locator(&#x27;dialog[open]&#x27;);
+    await expect(confirm).toBeVisible();
+    await confirm.getByRole(&#x27;button&#x27;, { name: /no|back|keep/i }).first().click();
+    await page.reload();
+    await expect(page.getByRole(&#x27;button&#x27;, { name: &#x27;Active (1)&#x27; })).toBeVisible();
+  });
+
+  test(&#x27;waiver: PDF opens; a wrong file type is refused and a JPG is accepted&#x27;, async ({ page }) =&gt; {
+    await page.goto(&#x27;pedal-co/waiver.html&#x27;);
+    const [dl] = await Promise.all([page.waitForEvent(&#x27;download&#x27;), page.getByTestId(&#x27;download-form&#x27;).click()]);
+    const pdf = await readPdf(fs.readFileSync(await dl.path()));
+    expect(pdf.text).toContain(&#x27;Rider liability waiver&#x27;);
+    await page.getByTestId(&#x27;upload-document&#x27;).setInputFiles({ name: &#x27;waiver.docx&#x27;, mimeType: &#x27;application/octet-stream&#x27;, buffer: Buffer.from(&#x27;PK&#x27;) });
+    await page.getByTestId(&#x27;submit-document&#x27;).click();
+    await expect(page.getByText(/PDF or JPG/).and(page.locator(&#x27;[role=alert], .error, .field-error&#x27;)).first()).toBeVisible();
+    await page.getByTestId(&#x27;upload-document&#x27;).setInputFiles(&#x27;support/signed-waiver.jpg&#x27;);
+    await page.getByTestId(&#x27;submit-document&#x27;).click();
+    await expect(page.getByRole(&#x27;main&#x27;).getByText(&#x27;signed-waiver.jpg&#x27;)).toBeVisible();
+  });
+});
+</pre></details>
+</section>
+<div class="cta"><h2 style="color:#fff">Want this for your app?</h2><p>Send us the address of a staging environment. We scan it read-only, write the first tests for your most important flows and show you what we found.</p><a class="btn" href="../index.html#contact">Ask for a scan</a></div>
+</main>
+</body>
+</html>
