@@ -14,9 +14,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:Manrope;font-style:normal;font-weight:400;font-display:swap;src:url(manrope-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:500;font-display:swap;src:url(manrope-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:700;font-display:swap;src:url(manrope-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Manrope;font-style:normal;font-weight:800;font-display:swap;src:url(manrope-latin-800-normal.woff2) format("woff2")}
 :root{color-scheme:light dark;--navy:#0d3b2e;--teal:#34c99a;--tealdk:#0b7a5a;--bg:light-dark(#ffffff,#082a20);--soft:light-dark(#eef5f1,#123b2f);--ink:light-dark(#0d3b2e,#e8f0f6);--mut:light-dark(#4a6358,#a9c7ba);--line:light-dark(#d6e6de,#2a5c4a);--link:light-dark(#0b7a5a,#34c99a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -42,6 +45,8 @@ header .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px)
 nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
 nav a{text-decoration:none;opacity:.85;font-weight:500;padding:8px 0}
 nav a:hover{opacity:1;color:var(--teal)}
+.menu{display:none;margin-left:auto;background:none;border:1.5px solid rgba(255,255,255,.4);color:#fff;border-radius:10px;width:44px;height:44px;font-size:22px;cursor:pointer}
+@media(max-width:760px){.menu{display:block}nav{display:none;width:100%;flex-direction:column;gap:0;margin-left:0}header.open nav{display:flex}nav a{padding:12px 0;border-top:1px solid rgba(255,255,255,.12)}}
 </style>
 <header>
   <div class="wrap">
@@ -49,10 +54,13 @@ nav a:hover{opacity:1;color:var(--teal)}
       <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#0d3b2e"/><circle cx="20" cy="20" r="12" fill="none" stroke="#34c99a" stroke-width="3"/><path d="M14 20.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       AOC Digital Commerce
     </a>
-    <nav aria-label="Main">
+    <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainnav">&#9776;</button>
+    <nav aria-label="Main" id="mainnav">
       <a href="#office">QA office</a>
       <a href="#finder">Plan finder</a>
+      <a href="#how">How we work</a>
       <a href="#tools">Our tools</a>
+      <a href="insights.html">Insights</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -239,6 +247,26 @@ nav a:hover{opacity:1;color:var(--teal)}
 </section>
 
 <style>
+#how .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px;counter-reset:st;margin:0;padding:0;list-style:none}
+#how .steps li{background:var(--soft);border-radius:16px;padding:22px;counter-increment:st}
+#how .steps li::before{content:counter(st);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;margin-bottom:12px}
+#how h3{font-size:19px;margin-bottom:6px}
+#how .steps p{color:var(--mut);margin:0}
+</style>
+<section class="band" id="how">
+  <div class="wrap">
+    <h2>How we work</h2>
+    <p class="lead">Four steps from the first conversation to a QA setup your team can run on its own.</p>
+    <ol class="steps">
+      <li><h3>Short intro call</h3><p>We talk about your product, your team, how often you release and what you can spend. You leave the call with a first idea of the options.</p></li>
+      <li><h3>Review</h3><p>We look at your app, your repository and your pipeline. If you want, we run QA Discovery on your staging app to see what is not tested yet.</p></li>
+      <li><h3>Setup</h3><p>We set up the framework, the first tests for your most important flows and the pipeline, in your repository and on your own CI.</p></li>
+      <li><h3>Hand-over</h3><p>Your team gets a short guide and a walkthrough, so developers or your tester can add and fix tests without us.</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
 #tools{background:var(--soft)}
 .tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
 .tool{background:var(--bg);border-radius:16px;padding:24px;display:flex;flex-direction:column}
@@ -306,6 +334,23 @@ nav a:hover{opacity:1;color:var(--teal)}
 </section>
 
 <style>
+#faq details{border-top:1px solid var(--line);padding:16px 0}
+#faq details:last-of-type{border-bottom:1px solid var(--line)}
+#faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style-position:outside}
+#faq details p{color:var(--mut);margin:10px 0 0;max-width:52em}
+</style>
+<section class="band" id="faq">
+  <div class="wrap">
+    <h2>Questions startups ask us</h2>
+    <details><summary>Do you need access to our code?</summary><p>For the setup, yes: we add the tests and the pipeline to your repository, with the access you choose to give. Our scanning tools run on your machines, and nothing is uploaded to us.</p></details>
+    <details><summary>Who maintains the tests after the setup?</summary><p>Your team does. We keep the setup small, write a short guide and walk your developers or tester through it, so the tests stay useful after we leave.</p></details>
+    <details><summary>Which tools do you work with?</summary><p>Mostly Playwright for UI tests, Postman, Pytest or REST Assured for APIs, and the CI service you already use. We favour free and open-source tools so you don't take on new licence costs.</p></details>
+    <details><summary>Do you use AI on our product or data?</summary><p>No. Our tools are rule-based and give the same result every run. Your code and data are not sent to any AI service.</p></details>
+    <details><summary>How is the work priced?</summary><p>We agree on a fixed price for the setup after the intro call and review, so you know the cost before any work starts.</p></details>
+  </div>
+</section>
+
+<style>
 #about{background:var(--bg)}
 #about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
 .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
@@ -342,6 +387,13 @@ nav a:hover{opacity:1;color:var(--teal)}
 footer{background:#06231b;color:#93b3a5;font-size:14px;padding:22px max(5vw,16px)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </style>
+<style>
+.cf .inc{display:flex;gap:10px;align-items:center;font-weight:500;margin:6px 0 4px}
+.cf .inc input{width:20px;height:20px;margin:0}
+.cfmsg{font-weight:700;margin:10px 0 0}
+.cfmsg.ok{color:var(--tealdk)}.cfmsg.err{color:#b3261e}
+.btn-send{margin-top:14px}
+</style>
 <section class="band" id="contact">
   <div class="wrap">
     <h2>Tell us about your startup</h2>
@@ -351,8 +403,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <label for="cf-email">Email</label><input id="cf-email" name="email" type="email" required autocomplete="email">
       <label for="cf-company">Company</label><input id="cf-company" name="company" autocomplete="organization">
       <label for="cf-msg">About your product and team</label><textarea id="cf-msg" name="message" rows="5" required></textarea>
+      <label class="inc"><input type="checkbox" id="cf-inc" checked> Include my plan finder answers and result</label>
+      <input type="hidden" name="plan_finder" id="cf-plan">
       <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
       <button class="btn p" type="submit">Send message</button>
+      <p class="cfmsg" id="cf-msg-out" role="status" aria-live="polite"></p>
       <p class="cfnote">By sending this form you agree to our <a href="privacy.html">privacy policy</a>. Prefer email? Write to <a href="mailto:info@aocdigital.ca">info@aocdigital.ca</a>.</p>
     </form>
     <div><a class="btn p" href="https://www.linkedin.com/company/144261823/">Follow us on LinkedIn</a></div>
@@ -467,6 +522,31 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()
   try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select and copy the text above'}
   setTimeout(()=>b.textContent='Copy commands',2000);
 }));
+
+// Plan finder answers for the contact form
+const planSummary=()=>{const t=id=>$(id).selectedOptions[0].textContent;const top=document.querySelector('#best h3');
+ return `Developers: ${t('devs')} | QA today: ${t('qa')} | Budget: ${t('budget')} | Releases: ${t('rel')} | Building: ${t('prod')} | Best fit: ${top?top.textContent:''}`};
+const cf=document.querySelector('form.cf');
+if(cf){
+ const syncPlan=()=>{$('cf-plan').value=$('cf-inc').checked?planSummary():'';};
+ ['devs','qa','budget','rel','prod'].forEach(id=>$(id).addEventListener('change',syncPlan));
+ $('cf-inc').addEventListener('change',syncPlan); syncPlan();
+ cf.addEventListener('submit',async e=>{
+  e.preventDefault(); syncPlan();
+  const out=$('cf-msg-out'), btn=cf.querySelector('button[type=submit]');
+  btn.disabled=true; out.className='cfmsg'; out.textContent='Sending…';
+  try{
+   const r=await fetch(cf.action,{method:'POST',body:new FormData(cf),headers:{Accept:'application/json'}});
+   if(r.ok){cf.reset();$('cf-inc').checked=true;syncPlan();out.className='cfmsg ok';out.textContent='Thanks, your message has been sent. We will get back to you soon.';}
+   else{out.className='cfmsg err';out.textContent='Sorry, the message could not be sent. Please try again in a moment.';}
+  }catch(err){out.className='cfmsg err';out.textContent='Sorry, the message could not be sent. Please check your connection and try again.';}
+  btn.disabled=false;
+ });
+}
+// Mobile menu
+const hdr=document.querySelector('header'),mb=document.querySelector('.menu');
+mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');});
+document.querySelectorAll('#mainnav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');}));
 }
 </script>
 </body>
