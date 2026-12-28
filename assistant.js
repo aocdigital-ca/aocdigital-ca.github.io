@@ -39,6 +39,7 @@
   const A = {
     demohow: { a: 'Switch Maple Bean Coffee between Buggy and Fixed. Compare the same 12 checks, accessibility findings and trace evidence for both versions.', link: ['qa-demo.html', 'See how the demo works'], chips: ['Do I need Playwright?', 'Can you scan my app?'] },
     needpw: { a: 'Not to read the report: it is a single page you open in a browser. QA Discovery uses Playwright with TypeScript to open your pages, and the tests it writes are Playwright tests, so your team needs Playwright only to run those tests. We set that up for you.', link: ['qa-demo.html#tests', 'See the demo tests'], chips: ['Can you scan my app?', 'Which tools?'] },
+    samples: { a: 'We show three sample projects: fictional apps we had built with problems hidden in them, then scanned and tested. They are not client work, but the scans and test runs are real, including the bugs the tests caught and the issues our tools missed.', link: ['samples/index.html', 'See the sample projects'], chips: ['Can you scan my app?', 'Talk to a person'] },
     scanmine: { a: 'Yes. Send us the address of a staging or test environment. We scan it read-only and send you the report and the draft tests, then we write the expected results with your team. Please don\'t send a production address for the first scan.', link: ['#contact', 'Ask for a scan'], chips: ['Is my data safe?', 'Pricing'] },
     hello: { a: 'Hi! I can answer common questions about AOC Digital Commerce and take you to the right part of the site. What would you like to know?', chips: ['What do you do?', 'Pricing', 'Is my data safe?', 'Show me around'] },
     tour: { a: 'Here is what is on this site. Pick a place and I\'ll take you there.', tour: true },
@@ -73,6 +74,7 @@
     insights: ['insights.html', 'Insights'],
     privacy: ['privacy.html', 'Privacy policy'],
     demo: ['qa-demo.html', 'How the demo works'],
+    samples: ['#samples', 'Sample projects'],
     report: ['qa-discovery-demo.html', 'QA Discovery demo report'],
     shop: ['demo-shop/index.html', 'Maple Bean Coffee demo shop']
   };
@@ -81,7 +83,7 @@
     ['how', /\b(how (we|you) work|process|steps)\b/], ['tools', /\b(tools?|testid|products?)\b/],
     ['faq', /\b(faq|questions)\b/], ['about', /\b(about|who are you|team|company)\b/],
     ['contact', /\b(contact|form|email|message)\b/], ['insights', /\b(insights?|blog|articles?|posts?)\b/],
-    ['privacy', /\b(privacy|policy)\b/], ['shop', /\b(coffee|shop|maple)\b/], ['report', /\b(report|discovery)\b/], ['demo', /\b(demo|how it works)\b/], ['top', /\b(top|home|start|beginning)\b/]
+    ['privacy', /\b(privacy|policy)\b/], ['samples', /\b(samples?|portfolio|projects)\b/], ['shop', /\b(coffee|shop|maple)\b/], ['report', /\b(report|discovery)\b/], ['demo', /\b(demo|how it works)\b/], ['top', /\b(top|home|start|beginning)\b/]
   ];
   const NAV_VERB = /\b(go to|goto|take me|bring me|show me|navigate|open|jump to|scroll to|where is|where's|link to)\b/;
   function placeOf(text) {
@@ -93,6 +95,7 @@
 
   // Keyword rules, checked in order. Each rule lists word stems; the best-scoring intent wins.
   const RULES = [
+    ['samples', /\b(clients?|customers?|references?|portfolio|case stud(y|ies)|examples?|past work|previous work|projects you|who have you worked|samples?)\b/],
     ['needpw', /\b(need|install|installed|require|required|have to)\b.*\bplaywright\b|\bplaywright\b.*\b(need|needed|install|required)\b/],
     ['scanmine', /\b(scan|test|check|try|run)\b.*\b(my|our)\b.*\b(site|app|apps|website|application|product|platform)\b/],
     ['demohow', /\b(how (does|did|do|was|is|were)|how it works|explain|made|work)\b.*\b(demo|report|scan|scanned|coffee|shop|maple)\b|\b(coffee|maple bean|demo shop)\b|\bwithout (a |an )?(url|address|link)\b/],

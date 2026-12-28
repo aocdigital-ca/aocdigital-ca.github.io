@@ -33,6 +33,19 @@ a{color:inherit}
 .lead{color:var(--mut);max-width:42em;font-size:17px;margin-bottom:28px}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#samples .sp-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:-8px 0 14px}#samples .sp-bar a{font-weight:700;color:var(--link)}
+#samples .sp-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;margin-left:8px}
+#samples .sp-strip{list-style:none;margin:0;padding:4px 2px 18px;display:grid;grid-auto-flow:column;grid-auto-columns:min(380px,84vw);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin}
+#samples .sp-card{scroll-snap-align:start;background:var(--soft);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+#samples .sp-shot img{display:block;width:100%;height:auto;border-bottom:1px solid var(--line)}
+#samples .sp-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+#samples .sp-kind{margin:0;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--tealdk)}
+#samples h3{margin:0;font-size:20px}
+#samples .sp-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:4px 0}#samples .sp-stats div{background:var(--bg);border-radius:10px;padding:8px}
+#samples .sp-stats dt{font-size:11px;color:var(--mut)}#samples .sp-stats dd{margin:0;font-weight:800;font-size:18px}
+#samples .sp-bug{margin:0;font-size:14px;color:var(--mut)}#samples .sp-bug b{color:var(--ink)}
+#samples .sp-links{margin:auto 0 0;display:flex;gap:16px;font-weight:700}#samples .sp-links a{color:var(--link)}
+@media (prefers-reduced-motion:reduce){#samples .sp-strip{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -57,7 +70,7 @@ nav a:hover{opacity:1;color:var(--teal)}
     <nav aria-label="Main" id="mainnav">
       <a href="#office">QA office</a>
       <a href="#finder">Plan finder</a>
-      <a href="#how">How we work</a>
+      <a href="#samples">Samples</a><a href="#how">How we work</a>
       <a href="#tools">Our tools</a>
       <a href="insights.html">Insights</a>
       <a href="#about">About</a>
@@ -254,6 +267,26 @@ nav a:hover{opacity:1;color:var(--teal)}
 #how h3{font-size:19px;margin-bottom:6px}
 #how .steps p{color:var(--mut);margin:0}
 </style>
+<section class="band" id="samples">
+  <div class="wrap">
+    <h2>Sample projects</h2>
+    <p class="lead">Three fictional apps we had built with problems hidden in them, then scanned and tested the way we would test yours. They are not client work; the results are real runs.</p>
+    <div class="sp-bar"><a href="samples/index.html">All results →</a><span class="sp-nav"><button type="button" id="sp-prev" aria-label="Previous sample">‹</button><button type="button" id="sp-next" aria-label="Next sample">›</button></span></div>
+    <ul class="sp-strip" id="sp-strip" tabindex="0" aria-label="Sample projects"><li class="sp-card"><a class="sp-shot" href="samples/index.html#brindlebill"><img src="samples/shots/brindlebill.jpg" width="720" height="450" alt="Home page of the Brindlebill sample app" loading="lazy"></a>
+<div class="sp-body"><p class="sp-kind">Sample project · Invoicing</p><h3>Brindlebill</h3>
+<dl class="sp-stats"><div><dt>Tests passed</dt><dd>7/8</dd></div><div><dt>Hidden issues found</dt><dd>2/4</dd></div><div><dt>Scan findings</dt><dd>19</dd></div></dl>
+<p class="sp-bug"><b>Bug caught:</b> Discount applied after tax</p>
+<p class="sp-links"><a href="samples/index.html#brindlebill">See results</a><a href="samples/brindlebill/index.html">Open the app</a></p></div></li><li class="sp-card"><a class="sp-shot" href="samples/index.html#willowwake-physio"><img src="samples/shots/willowwake-physio.jpg" width="720" height="450" alt="Home page of the Willowwake Physio sample app" loading="lazy"></a>
+<div class="sp-body"><p class="sp-kind">Sample project · Clinic booking</p><h3>Willowwake Physio</h3>
+<dl class="sp-stats"><div><dt>Tests passed</dt><dd>6/7</dd></div><div><dt>Hidden issues found</dt><dd>4/4</dd></div><div><dt>Scan findings</dt><dd>17</dd></div></dl>
+<p class="sp-bug"><b>Bug caught:</b> Past time slots bookable today</p>
+<p class="sp-links"><a href="samples/index.html#willowwake-physio">See results</a><a href="samples/willowwake-physio/index.html">Open the app</a></p></div></li><li class="sp-card"><a class="sp-shot" href="samples/index.html#pedal-co"><img src="samples/shots/pedal-co.jpg" width="720" height="450" alt="Home page of the Pedal & Co sample app" loading="lazy"></a>
+<div class="sp-body"><p class="sp-kind">Sample project · Bike rentals</p><h3>Pedal &amp; Co</h3>
+<dl class="sp-stats"><div><dt>Tests passed</dt><dd>8/9</dd></div><div><dt>Hidden issues found</dt><dd>4/5</dd></div><div><dt>Scan findings</dt><dd>11</dd></div></dl>
+<p class="sp-bug"><b>Bug caught:</b> Promo code stacks when applied twice</p>
+<p class="sp-links"><a href="samples/index.html#pedal-co">See results</a><a href="samples/pedal-co/index.html">Open the app</a></p></div></li></ul>
+  </div>
+</section>
 <section class="band" id="how">
   <div class="wrap">
     <h2>How we work</h2>
@@ -605,6 +638,7 @@ if(location.hash==='#contact' && new URLSearchParams(location.search).get('reque
 }
 })();
 </script>
-<script src="assistant.js?v=5" defer></script>
+<script src="assistant.js?v=6" defer></script>
+<script>(()=>{const s=document.getElementById('sp-strip');if(!s)return;const p=document.getElementById('sp-prev'),n=document.getElementById('sp-next');const step=()=>s.querySelector('.sp-card').getBoundingClientRect().width+20;const upd=()=>{const over=s.scrollWidth>s.clientWidth+2;p.parentElement.hidden=!over;p.disabled=s.scrollLeft<4;n.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-4};p.onclick=()=>s.scrollBy({left:-step()});n.onclick=()=>s.scrollBy({left:step()});s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})()</script>
 </body>
 </html>
