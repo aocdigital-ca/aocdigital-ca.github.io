@@ -27,12 +27,18 @@
   .aoc-form input:focus{outline:2px solid #5fe0b0;border-color:#0b7a5a}
   .aoc-form button{border:0;background:#0d3b2e;color:#fff;border-radius:10px;padding:0 14px;font:600 14px Manrope,system-ui,sans-serif;cursor:pointer}
   .aoc-note{font-size:11.5px;color:#5d7a6d;padding:0 14px 10px}
+  .aoc-go{display:inline-flex;align-items:center;gap:6px;margin-top:8px;border:0;background:#0d3b2e;color:#fff;border-radius:999px;padding:7px 12px;font:600 13px Manrope,system-ui,sans-serif;cursor:pointer}
+  .aoc-go:hover,.aoc-go:focus-visible{background:#145a46;outline:2px solid #5fe0b0;outline-offset:1px}
+  .aoc-hl{animation:aocpulse 2.4s ease-out 1;border-radius:14px}
+  @keyframes aocpulse{0%{box-shadow:0 0 0 0 rgba(95,224,176,.0)}15%{box-shadow:0 0 0 6px rgba(95,224,176,.9)}100%{box-shadow:0 0 0 18px rgba(95,224,176,0)}}
+  @media (prefers-reduced-motion: reduce){.aoc-hl{animation:none;outline:3px solid #5fe0b0;outline-offset:4px}}
   @media(max-width:520px){.aoc-panel{right:12px;left:12px;width:auto;bottom:76px;height:min(70vh,560px)}.aoc-fab{right:14px;bottom:14px}}
   @media print{.aoc-fab,.aoc-panel{display:none!important}}`;
 
   // Each answer uses only what the site already says.
   const A = {
-    hello: { a: 'Hi! I can answer common questions about AOC Digital Commerce and point you to the right part of the site. What would you like to know?', chips: ['What do you do?', 'Pricing', 'Is my data safe?', 'Find my QA plan'] },
+    hello: { a: 'Hi! I can answer common questions about AOC Digital Commerce and take you to the right part of the site. What would you like to know?', chips: ['What do you do?', 'Pricing', 'Is my data safe?', 'Show me around'] },
+    tour: { a: 'Here is what is on this site. Pick a place and I\'ll take you there.', tour: true },
     services: { a: 'We help startups set up the QA process that fits their stage and budget. We compare the options (developer-owned testing, part-time QA, a QA hire), then set up the framework, the first tests for your most important flows and the CI pipeline, and hand it over so your team can run it.', link: ['#how', 'See how we work'], chips: ['Pricing', 'Which tools?', 'Talk to a person'] },
     pricing: { a: 'We agree on a fixed price for the setup after a short intro call and a review of your product, so you know the cost before any work starts. We don\'t publish fixed prices yet.', link: ['#contact', 'Ask for a quote'], chips: ['How long does it take?', 'Find my QA plan'] },
     timeline: { a: 'It depends on your application and how much is already in place. After the intro call and review, we give you a timeline together with the fixed price.', link: ['#contact', 'Start with an intro call'], chips: ['Pricing', 'What do you do?'] },
@@ -51,8 +57,38 @@
     fallback: { a: 'I\'m a simple assistant and I don\'t have an answer for that. A person on the team can help: I can copy your question into the contact form.', chips: ['Talk to a person', 'What do you do?', 'Pricing'] }
   };
 
+  // Places the assistant can take visitors to.
+  const PLACES = {
+    top: ['#top', 'Top of the page'],
+    office: ['#office', 'The QA office'],
+    finder: ['#finder', 'Plan Finder'],
+    how: ['#how', 'How we work'],
+    tools: ['#tools', 'Our tools'],
+    faq: ['#faq', 'Questions'],
+    about: ['#about', 'About us'],
+    contact: ['#contact', 'Contact form'],
+    insights: ['insights.html', 'Insights'],
+    privacy: ['privacy.html', 'Privacy policy'],
+    demo: ['qa-discovery-demo.html', 'QA Discovery demo report']
+  };
+  const PLACE_WORDS = [
+    ['finder', /\b(plan ?finder|finder|quiz|plan)\b/], ['office', /\b(office|desks?|virtual office)\b/],
+    ['how', /\b(how (we|you) work|process|steps)\b/], ['tools', /\b(tools?|testid|products?)\b/],
+    ['faq', /\b(faq|questions)\b/], ['about', /\b(about|who are you|team|company)\b/],
+    ['contact', /\b(contact|form|email|message)\b/], ['insights', /\b(insights?|blog|articles?|posts?)\b/],
+    ['privacy', /\b(privacy|policy)\b/], ['demo', /\b(demo|report|discovery)\b/], ['top', /\b(top|home|start|beginning)\b/]
+  ];
+  const NAV_VERB = /\b(go to|goto|take me|bring me|show me|navigate|open|jump to|scroll to|where is|where's|link to)\b/;
+  function placeOf(text) {
+    const t = text.toLowerCase();
+    if (!NAV_VERB.test(t)) return null;
+    for (const [k, re] of PLACE_WORDS) if (re.test(t)) return k;
+    return null;
+  }
+
   // Keyword rules, checked in order. Each rule lists word stems; the best-scoring intent wins.
   const RULES = [
+    ['tour', /\b(show me around|tour|menu|sections|what is on (this|the) (site|page)|navigation|navigate)\b/],
     ['human', /\b(human|person|someone|talk|call|meet|contact|email|reach|quote|sales|book)\b/],
     ['pricing', /\b(price|pricing|cost|costs|fee|fees|budget|rate|charge|expensive|cheap|how much)\b/],
     ['timeline', /\b(how long|time|timeline|weeks?|days?|months?|deadline|fast|quick|when)\b/],
@@ -73,7 +109,7 @@
   const CHIP_INTENT = {
     'What do you do?': 'services', 'Pricing': 'pricing', 'Is my data safe?': 'data', 'Find my QA plan': 'plan',
     'Which tools?': 'tools', 'Talk to a person': 'human', 'How long does it take?': 'timeline',
-    'Do you need our code?': 'code', 'Who maintains the tests?': 'maintain', 'QA Discovery demo': 'discovery'
+    'Do you need our code?': 'code', 'Who maintains the tests?': 'maintain', 'QA Discovery demo': 'discovery', 'Show me around': 'tour'
   };
 
   function intentOf(text) {
@@ -114,13 +150,30 @@
     d.textContent = text;
     if (link) {
       d.append(document.createElement('br'));
-      const a = document.createElement('a');
-      a.href = link[0]; a.textContent = link[1] + ' →';
-      a.addEventListener('click', () => { if (link[0].startsWith('#')) close(); });
-      d.append(a);
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'aoc-go';
+      b.textContent = (link[0].startsWith('#') ? 'Show me: ' : 'Open: ') + link[1] + ' →';
+      b.addEventListener('click', () => go(link[0]));
+      d.append(b);
     }
     log.append(d);
     log.scrollTop = log.scrollHeight;
+    return d;
+  }
+  // Scroll to a section of this page and highlight it, or open another page.
+  function go(target) {
+    if (!target.startsWith('#')) { location.href = target; return; }
+    const el = document.querySelector(target);
+    if (!el) return;
+    const small = matchMedia('(max-width: 900px)').matches;
+    if (small) close(false);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    const box = el.querySelector('.wrap') || el;
+    box.classList.remove('aoc-hl'); void box.offsetWidth; box.classList.add('aoc-hl');
+    setTimeout(() => box.classList.remove('aoc-hl'), 2600);
+    if (history.replaceState) history.replaceState(null, '', target);
+    if (target === '#contact') setTimeout(() => { const f = document.getElementById('cf-name'); if (f) f.focus({ preventScroll: true }); }, reduce ? 0 : 600);
   }
   function setChips(list) {
     chips.replaceChildren(...(list || []).map(c => {
@@ -140,23 +193,43 @@
     const r = A[intent];
     if (r.human) prefillContact();
     add(r.a, 'bot', r.link);
+    if (r.tour) {
+      const wrap = document.createElement('div');
+      wrap.className = 'aoc-msg aoc-bot';
+      for (const k of ['office', 'finder', 'how', 'tools', 'faq', 'about', 'contact', 'insights', 'demo']) {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'aoc-go'; b.style.marginRight = '6px';
+        b.textContent = PLACES[k][1];
+        b.addEventListener('click', () => go(PLACES[k][0]));
+        wrap.append(b);
+      }
+      log.append(wrap); log.scrollTop = log.scrollHeight;
+    }
     setChips(r.chips || []);
+  }
+  // Navigation request: answer first, then take the visitor there.
+  function navigate(key) {
+    const [target, name] = PLACES[key];
+    add((target.startsWith('#') ? 'Taking you to ' : 'Opening ') + name + '.', 'bot', [target, name]);
+    setChips(['Show me around', 'Talk to a person']);
+    setTimeout(() => go(target), 700);
   }
   function ask(text, forced) {
     text = String(text).trim().slice(0, 300);
     if (!text) return;
     add(text, 'me');
     asked.push(text);
-    setTimeout(() => reply(forced || intentOf(text)), 250);
+    const place = forced ? null : placeOf(text);
+    setTimeout(() => place ? navigate(place) : reply(forced || intentOf(text)), 250);
   }
   function open() {
     panel.classList.add('open'); fab.setAttribute('aria-expanded', 'true');
     if (!log.childElementCount) reply('hello');
     setTimeout(() => input.focus(), 50);
   }
-  function close() {
+  function close(focusButton = true) {
     panel.classList.remove('open'); fab.setAttribute('aria-expanded', 'false');
-    fab.focus();
+    if (focusButton) fab.focus();
   }
   fab.addEventListener('click', () => panel.classList.contains('open') ? close() : open());
   panel.querySelector('.aoc-x').addEventListener('click', close);
@@ -164,5 +237,5 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) close(); });
 
   // Exposed for automated tests only.
-  window.__aocAssistant = { intentOf };
+  window.__aocAssistant = { intentOf, placeOf };
 })();
