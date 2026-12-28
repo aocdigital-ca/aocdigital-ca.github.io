@@ -95,83 +95,78 @@ nav a:hover{opacity:1;color:var(--teal)}
 
 <style>
 #office{background:var(--navy);color:#fff}
-.app{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;background:#f4f7fa;color:#0d3b2e;border-radius:20px;overflow:hidden;border:1px solid #2a5c4a;box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.side{background:#0d3b2e;color:#dce7f0;padding:16px 10px;display:flex;flex-direction:column;gap:2px}
-.side .lg{display:flex;align-items:center;gap:8px;font-weight:800;color:#fff;padding:4px 8px 14px}
-.side .lg small{display:block;font-weight:500;font-size:12px;color:#93b3a5}
-.side a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600}
-.side a:hover{background:#145240}
-.side a.on{background:#34c99a;color:#0d3b2e}
-.side svg{width:18px;height:18px;flex:none}
-.side .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 2px;border-top:1px solid #2a5c4a}
-.side .me b{display:block;color:#fff;font-size:14px}.side .me span{font-size:12px;color:#93b3a5}
-.main{padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.top h3{margin:0;font-size:24px;color:#0d3b2e}
-.demo{background:#e3e9ef;color:#4a6358;font-size:12px;font-weight:800;padding:3px 10px;border-radius:6px}
-.newt{margin-left:auto;background:#f26b3a;color:#fff;border:0;border-radius:10px;min-height:40px;padding:0 16px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.stats{display:flex;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid #e1e8ee;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
-.stats i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
-.scene{background:linear-gradient(#eaf2f7,#f8fbfd);border:1px solid #e1e8ee;border-radius:12px;overflow:hidden}
-.scene svg{display:block;width:100%;height:auto}
-.scene{position:relative}
-.scene img{display:block;width:100%;height:auto}
-.pin{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#0d3b2e;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;font-size:clamp(11px,1vw,14px);white-space:nowrap;cursor:pointer;box-shadow:0 3px 12px rgba(16,45,40,.35);display:flex;align-items:center;gap:6px}
-.pin i{width:9px;height:9px;border-radius:50%;display:inline-block}
-.pin::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
-.pin.on{background:#f26b3a;color:#fff;outline:3px solid #ffd2bf}
-.pin.on::after{border-top-color:#f26b3a}
-.pin:focus-visible{outline:3px solid #34c99a}
-@media(max-width:600px){.pin{padding:4px 8px;font-size:11px}}
-.prs{cursor:pointer}
-.prs .ring{opacity:0}
-.prs:hover .ring,.prs:focus-visible .ring,.prs.on .ring{opacity:1}
-.act{background:#fff;border:1px solid #e1e8ee;border-radius:12px;padding:10px 14px}
-.act h4{margin:0 0 6px;font-size:16px}
-.act #log>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid #eef2f5;font-size:14px}
-.act span{color:#6b7f92}
-.rp{background:#fff;border-left:1px solid #e1e8ee;padding:16px;display:flex;flex-direction:column;gap:12px}
-.who{display:flex;gap:12px;align-items:center}
-.who img{width:68px;height:68px;flex:none;border-radius:50%;object-fit:cover;border:3px solid}
-.who h4{margin:0;font-size:20px}
-.who p{margin:0;color:#4a6358;font-size:14px}
-.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;margin-top:4px}
-.req{border:1px solid #e1e8ee;border-radius:10px;padding:10px 12px}
-.req h5{margin:0 0 6px;font-size:14px;color:#4a6358}
-.req div{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0}
-.req div b{font-size:17px}
-.warn{background:#fff1e6;color:#b44a12;border-radius:6px;padding:4px 8px!important;font-weight:700}
-.rbtn{background:#f26b3a;color:#fff;border:0;border-radius:10px;min-height:44px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center}
-.rlist{display:flex;flex-direction:column}
-.rlist a{display:flex;justify-content:space-between;padding:10px 2px;border-top:1px solid #eef2f5;text-decoration:none;font-weight:700;font-size:14px}
-.rp ul{margin:0;padding-left:18px;font-size:14px;color:#33475b}
-.rp li{margin-bottom:4px}
-.dnote{color:#93b3a5;font-size:13px;margin-top:10px}
-@media(max-width:1100px){.app{grid-template-columns:minmax(0,1fr) 300px}.side{display:none}}
-@media(max-width:820px){.app{grid-template-columns:1fr}.rp{border-left:0;border-top:1px solid #e1e8ee}}
+#office .wrap>h2{color:#fff;margin-bottom:6px}
+#office .wrap>.lead{color:#cfe3db}
+.vo{background:#f7f7f1;color:#203931;border-radius:20px;padding:clamp(14px,2.4vw,26px);font:14px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.vo *{box-sizing:border-box}
+.vo .vo-top,.vo .vo-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.vo button{font:600 13px system-ui,sans-serif;background:#fff;color:#204539;padding:9px 14px;border:1px solid #d9dfd9;border-radius:9px;cursor:pointer}
+.vo button:hover,.vo button:focus-visible{outline:3px solid #efa451;outline-offset:1px}
+.vo .vo-actions{display:flex;gap:8px;flex-wrap:wrap}
+.vo .vo-actions .vo-primary{background:#163e34;color:#fff;border-color:#163e34}
+.vo .vo-k{color:#62716a;font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.vo h3.vo-title{font:32px/1.1 Georgia,serif;margin:4px 0;color:#203931}
+.vo small{color:#62716a;font-size:12px}
+.vo .vo-badge{font:600 12px system-ui,sans-serif;background:#fae8ce;color:#824513;border-radius:6px;padding:5px 9px;display:inline-block}
+.vo .vo-badge.ok{background:#e2f1e7;color:#16513c}
+.vo .vo-grid{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(300px,1fr);gap:18px;margin:18px 0;align-items:start}
+.vo .vo-card{background:#fff;border:1px solid #e3e5dc;border-radius:17px;overflow:hidden;display:flex;flex-direction:column}
+.vo .vo-pad{padding:16px 20px}
+.vo .vo-card h4{margin:0;font-size:15px;color:#203931}
+.vo .vo-scene{position:relative;overflow:hidden;aspect-ratio:1.777/.66;container-type:inline-size;margin:0}
+.vo .vo-scene img{width:100%;position:absolute;bottom:0;left:0;display:block;height:auto}
+.vo .vo-pin{position:absolute;transform:translate(-50%,-100%);border:0;box-shadow:0 2px 10px #372c2440;padding:.5cqw 1cqw;font-size:1.45cqw;border-radius:6px}
+.vo .vo-pin:after{content:'';position:absolute;top:100%;left:45%;border:5px solid transparent;border-top-color:#fff}
+.vo .on{background:#174f40;color:#fff}
+.vo .vo-pin.on:after{border-top-color:#174f40}
+.vo .vo-team{display:flex;gap:5px;flex-wrap:wrap;padding:13px}
+.vo .vo-team button{flex:1;padding:8px 6px}
+.vo .vo-side{padding:20px;min-height:100%}
+.vo .vo-side h4{font:28px/1.1 Georgia,serif;margin:6px 0}
+.vo .vo-side p{color:#51635b;margin:8px 0 12px}
+.vo .vo-items{overflow:auto;max-height:300px;margin:10px 0}
+.vo .vo-items div{padding:10px 2px;border-top:1px solid #e3e6dd;overflow-wrap:anywhere;color:#33463e}
+.vo .vo-items b{color:#203931}
+.vo .vo-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vo .vo-stat{background:#fff;border:1px solid #e3e5dc;border-radius:14px;padding:14px 18px;color:#51635b}
+.vo .vo-stat strong{display:block;font:30px Georgia,serif;margin:4px 0 0;color:#203931}
+.vo .vo-note{margin:14px 0 6px;color:#546961;font-size:13px}
+.vo details{color:#51635b;font-size:13.5px}.vo summary{cursor:pointer;color:#203931;font-weight:600}
+.vo dialog{border:0;border-radius:16px;width:min(92%,525px);padding:24px;color:#203931}
+.vo dialog::backdrop{background:#122a25aa}
+.vo dialog h3{font:26px Georgia,serif;margin:0 0 8px}
+.vo dialog input{width:100%;margin:14px 0}
+.vo .vo-error{color:#a33;min-height:1.2em}
+@media(max-width:1000px){.vo .vo-grid{grid-template-columns:1fr}.vo .vo-items{max-height:340px}}
+@media(max-width:650px){.vo .vo-stats{grid-template-columns:1fr 1fr;gap:8px}.vo .vo-stat{padding:12px}.vo .vo-pin{font-size:2.3cqw}.vo h3.vo-title{font-size:26px}.vo .vo-team button{flex-basis:30%}.vo .vo-scene{aspect-ratio:1.777/.72}.vo .vo-pad{padding:14px}}
 </style>
 <section class="band" id="office">
   <div class="wrap">
-    <div class="app">
-      <aside class="side" aria-label="Office menu">
-        <div class="lg"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#145240"/><circle cx="20" cy="20" r="12" fill="none" stroke="#34c99a" stroke-width="3"/><path d="M14 20.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div>AOC<small>QA Office</small></div></div>
-        <a class="on" href="#office"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg>Virtual office</a>
-        <a href="qa-discovery-demo.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Discovery demo</a>
-        <a href="#finder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Plan finder</a>
-        <a href="#tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l4 4-10 10H4v-4z"/></svg>Our tools</a>
-        <a href="#privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Data privacy</a>
-        <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z M4 7l8 6 8-6"/></svg>Contact</a>
-        <div class="me"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#34c99a"/><text x="20" y="26" text-anchor="middle" font-size="16" font-weight="800" fill="#0d3b2e" font-family="Manrope,sans-serif">You</text></svg><div><b>Your startup</b><span>Demo view</span></div></div>
-      </aside>
-      <div class="main">
-        <div class="top"><h3>Virtual office</h3><span class="demo">DEMO</span><a class="newt" href="#finder">+ Start assessment</a></div>
-        <div class="stats" id="stats"></div>
-        <div class="scene" id="scn"><img src="office.jpg" width="1254" height="1254" alt="AOC QA office: six people working at desks in a bright open-plan office with plants, a glass meeting room and a lounge. Select a name to see that step."></div>
-        <div class="act"><h4>Recent activity</h4><div id="log"></div></div>
+    <h2>The QA office</h2>
+    <p class="lead">Six desks, each reading one part of a real QA Discovery scan. This is the scan of a fictional demo shop; import your own scan files to see your application here. Files stay in your browser.</p>
+    <div class="vo" id="vo">
+      <div class="vo-top">
+        <div><div class="vo-k" id="vo-mode"></div><h3 class="vo-title" id="vo-project"></h3><small id="vo-meta"></small></div>
+        <div class="vo-actions"><span class="vo-badge" id="vo-status"></span><button type="button" id="vo-reset">Demo project</button><button type="button" class="vo-primary" id="vo-load">Import scan ↑</button></div>
       </div>
-      <aside class="rp" aria-live="polite" id="rp"></aside>
+      <div class="vo-grid">
+        <div class="vo-card">
+          <div class="vo-pad vo-row"><h4>Virtual office</h4><small>Select a desk to explore the scan</small></div>
+          <div class="vo-scene" id="vo-scene"><img src="office-desks.jpg" srcset="office-desks-800.jpg 800w, office-desks.jpg 1600w" sizes="(max-width: 1000px) 92vw, 62vw" width="1600" height="900" alt="Six QA desks in a sunlit office" loading="lazy"></div>
+          <div class="vo-team" id="vo-team"></div>
+        </div>
+        <div class="vo-card vo-side" aria-live="polite">
+          <div class="vo-row"><span class="vo-k" id="vo-role"></span><span class="vo-badge" id="vo-tag"></span></div>
+          <h4 id="vo-person"></h4><p id="vo-about"></p><b id="vo-count"></b>
+          <div class="vo-items" id="vo-items" tabindex="0"></div>
+          <button type="button" id="vo-download">Export review ↓</button>
+        </div>
+      </div>
+      <div class="vo-stats" id="vo-stats"></div>
+      <p class="vo-note" id="vo-note"></p>
+      <details><summary>How to use your own assessment</summary><p>Run QA Discovery on your staging environment. Choose Import scan and select inventory.json and, optionally, findings.json from the same output folder. Files are read in this browser tab only and nothing is uploaded. The six desks organize recorded results; they do not run tests or verify coverage. Exported reviews may include private page paths.</p></details>
+      <dialog id="vo-modal"><h3>Import a local scan</h3><p>Select inventory.json and, optionally, findings.json from the same QA Discovery run (version 0.2.2 or later).</p><input type="file" multiple accept=".json" aria-label="Scan files" id="vo-files"><div role="alert" class="vo-error" id="vo-error"></div><div class="vo-actions"><button type="button" id="vo-cancel">Cancel</button><button type="button" class="vo-primary" id="vo-open">Open assessment</button></div></dialog>
     </div>
-    <p class="dnote">Demo with sample data from a fictional startup. Your own office starts when you run an assessment.</p>
   </div>
 </section>
 
@@ -423,58 +418,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <script>
 {
 const $=i=>document.getElementById(i);
-const agents=[
- {id:"advisor",name:"QA Advisor",role:"Learns about your startup",col:"#34c99a",st:"done",
-  req:[["Team","6 developers, no QA"],["Releases","Every week"],["Risk","Payments and user accounts"]],warn:"Budget range not set yet",btn:["Answer the questions","#finder"],
-  desc:"Starts every project by asking about your product, your team, how often you release and what you can spend.",
-  list:["Asks the questions a QA lead would ask on day one","Looks at your product, stack and current testing","Notes the risks that matter most","Hands a clear brief to the next step"]},
- {id:"budget",name:"Budget Analyst",role:"Compares cost and upkeep",col:"#ffc857",st:"review",
-  req:[["Option A","Developer-owned · $"],["Option B","Part-time QA · $$"],["Upkeep","About 3 h a week"]],warn:"Waiting for your choice",btn:["Compare the options","#finder"],
-  desc:"Compares the realistic ways you could handle testing, and what each costs to set up and keep running.",
-  list:["Compares developer-owned testing, part-time QA and a QA hire","Counts upkeep, not just setup","Favours free and open-source tools","Shows the trade-offs side by side"]},
- {id:"architect",name:"Stack Architect",role:"Picks the tools",col:"#7cc7ff",st:"working",
-  req:[["UI tests","Playwright"],["API tests","Postman"],["CI","GitHub Actions"]],warn:"",btn:["See the tools","#tools"],
-  desc:"Chooses the testing tools that fit your stack, your team's skills and your budget.",
-  list:["Matches tools to your languages and frameworks","Prefers tools your team can learn quickly","Plans what runs on every change and what runs nightly","Avoids paid tools unless they clearly save time"]},
- {id:"engineer",name:"Setup Engineer",role:"Builds it into your repo",col:"#b59cff",st:"working",
-  req:[["Framework","Created"],["Pipeline","Running on pull requests"],["Smoke tests","8 of 12 written"]],warn:"",btn:["How setup works","#tools"],
-  desc:"Sets up the test framework, the pipeline and the first tests inside your own repository.",
-  list:["Creates the framework and first smoke tests","Wires the tests into your CI","Adds our tools where they help","Everything lives in your code"]},
- {id:"coach",name:"QA Coach",role:"Shows your team how",col:"#ff8fa3",st:"waiting",
-  req:[["Guide","Draft ready"],["Walkthrough","Not booked yet"],["Attendees","Your developers"]],warn:"Starts after setup",btn:["Talk to us","#contact"],
-  desc:"Makes sure your team can run and maintain the setup without us.",
-  list:["Writes a short guide for adding and fixing tests","Walks your team through a real example","Explains how to read results","Answers questions after hand-over"]},
- {id:"monitor",name:"Quality Monitor",role:"Watches the test runs",col:"#7be08f",st:"available",
-  req:[["Last run","142 passed, 3 failed"],["Real bugs","1"],["Flaky tests","1 flagged"]],warn:"",btn:["See bug triage","#tools"],
-  desc:"Keeps an eye on test runs after setup and sorts failures so real problems stand out.",
-  list:["Sorts failures into product bugs, test problems and environment issues","Flags flaky tests and their likely cause","Sends a plain-language summary","Optional ongoing help"]}
-];
-const ST={done:["Done","#e3f6ef","#1f7a55"],working:["Working","#e4f1ff","#1f5f99"],review:["Awaiting your review","#fff1e6","#b44a12"],waiting:["Up next","#eef1f4","#4a6358"],available:["Available","#eafbe9","#2e7d32"]};
-const n=k=>agents.filter(a=>a.st===k).length;
-$('stats').innerHTML=`<span><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><circle cx="5" cy="4" r="3" fill="#4a6358"/><circle cx="11" cy="4" r="3" fill="#4a6358"/><path d="M0 12c0-3 3-5 5-5s5 2 5 5M6 12c0-3 3-5 5-5s5 2 5 5" fill="#4a6358"/></svg> 6 steps</span><span><i style="background:#1f5f99"></i>${n('working')} working</span><span><i style="background:#2e7d32"></i>${n('available')+n('done')} available</span><span><i style="background:#f26b3a"></i>${n('review')} awaiting your review</span>`;
-const log=[["14:32","Stack Architect picked Playwright and Postman for the demo startup."],["14:28","Budget Analyst sent two options for your review."],["14:10","QA Advisor finished the startup brief."]];
-$('log').innerHTML=log.map(([t,x])=>`<div><span>${t}</span><p style="margin:0">${x.replace(/^([A-Z][a-zA-Z]+ [A-Z][a-zA-Z]+)/,'<b>$1</b>')}</p></div>`).join('');
-
-/* office photo pins */
-const skin=["#f1c7a5","#8d5a3b","#e0ac83","#c68a62","#f6d5bb","#a8704c"],hair=["#3b2a20","#141414","#6b3d22","#2b2b2b","#c99b5b","#1d1d1d"];
-const POS=[[35,32],[66,34],[28,44],[82,46],[13,52],[55,58]];
-$('scn').insertAdjacentHTML('beforeend',agents.map((a,i)=>`<button class="pin prs" type="button" id="p-${a.id}" data-id="${a.id}" style="left:${POS[i][0]}%;top:${POS[i][1]}%"><i style="background:${ST[a.st][2]}"></i>${a.name}</button>`).join(''));
-
-const icon={Team:'M4 18c0-3 3-5 6-5s6 2 6 5M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6',def:'M5 12l4 4 10-10'};
-function show(id){
-  const i=agents.findIndex(x=>x.id===id),a=agents[i],s=ST[a.st];
-  $('rp').innerHTML=`<div class="who"><img src="avatar-${i}.jpg" alt="" width="64" height="64" style="border-color:${a.col}"><div><h4>${a.name}</h4><p>Step ${i+1} of 6 · ${a.role}</p><span class="pill" style="background:${s[1]};color:${s[2]}">${s[0]}</span></div></div>
-  <div class="req"><h5>Current work · demo startup</h5>${a.req.map(([k,v])=>`<div><span style="color:#6b7f92;min-width:84px">${k}</span><b style="font-size:14px">${v}</b></div>`).join('')}${a.warn?`<div class="warn">${a.warn}</div>`:''}</div>
-  <a class="rbtn" href="${a.btn[1]}">${a.btn[0]}</a>
-  <div><p style="margin:0 0 6px;color:#33475b;font-size:14px">${a.desc}</p><ul>${a.list.map(l=>`<li>${l}</li>`).join('')}</ul></div>
-  <div class="rlist"><a href="#finder">Pending approvals <span>›</span></a><a href="#tools">Reports <span>›</span></a><a href="#contact">Talk to a person <span>›</span></a></div>`;
-  agents.forEach(x=>$('p-'+x.id).classList.toggle('on',x.id===id));
-}
-document.querySelectorAll('.prs').forEach(el=>{
-  el.addEventListener('click',()=>show(el.dataset.id));
-  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(el.dataset.id)}});
-});
-show('budget');
 
 const plans={
  manual:{name:"Manual checklist with smoke automation",who:"Developers, with a shared checklist",cost:1,upkeep:"1–2 h a week",
@@ -548,6 +491,96 @@ const hdr=document.querySelector('header'),mb=document.querySelector('.menu');
 mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Close menu':'Open menu');});
 document.querySelectorAll('#mainnav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded','false');mb.setAttribute('aria-label','Open menu');}));
 }
+</script>
+<script>
+(() => {
+const $ = id => document.getElementById('vo-' + id);
+const demo = [{"target":"http://localhost:8088","scannedAt":"2026-12-28T05:40:14.626Z","scan":{"complete":true,"scannedPages":6,"pagesLeftInQueue":0,"blocked":[]},"pages":[{"path":"/index.html","status":200,"scanStatus":"scanned","redirectedTo":"","title":"Home \u00b7 Demo Shop","a11yError":"","forms":[{"id":"body > main > form","role":"search","fields":1}],"a11y":[],"elements":[{"tag":"a","role":"link","name":"Home","css":"body > nav > a:nth-of-type(1)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Products","css":"body > nav > a:nth-of-type(2)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Checkout","css":"body > nav > a:nth-of-type(3)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Orders","css":"body > nav > a:nth-of-type(4)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Documents","css":"body > nav > a:nth-of-type(5)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"input","role":"searchbox","name":"Search products","css":"body > main > form > input","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"search"}},{"tag":"button","role":"button","name":"Search","css":"body > main > form > button","testid":"search-submit","locator":{"stability":"stable"},"risk":{"level":"normal","kind":"search"}}]},{"path":"/products.html","status":200,"scanStatus":"scanned","redirectedTo":"","title":"Products \u00b7 Demo Shop","a11yError":"","forms":[],"a11y":[],"elements":[{"tag":"button","role":"button","name":"Add to cart","css":"body > main > ul > li:nth-of-type(1) > button","testid":"add-lamp","locator":{"stability":"stable"},"risk":{"level":"high","kind":"data-change"}},{"tag":"button","role":"button","name":"Add to cart","css":"body > main > ul > li:nth-of-type(2) > button","testid":null,"locator":{"stability":"fragile"},"risk":{"level":"high","kind":"data-change"}},{"tag":"div","role":null,"name":"Add","css":"body > main > ul > li:nth-of-type(3) > div","testid":null,"locator":{"stability":"fragile"},"risk":{"level":"high","kind":"data-change"}},{"tag":"a","role":"link","name":"Home","css":"body > nav > a:nth-of-type(1)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Products","css":"body > nav > a:nth-of-type(2)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Checkout","css":"body > nav > a:nth-of-type(3)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Orders","css":"body > nav > a:nth-of-type(4)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Documents","css":"body > nav > a:nth-of-type(5)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"See desk lamp details","css":"body > main > a","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}}]},{"path":"/checkout.html","status":200,"scanStatus":"scanned","redirectedTo":"","title":"Checkout \u00b7 Demo Shop","a11yError":"","forms":[{"id":"checkout","role":"","fields":3}],"a11y":[{"impact":"critical","help":"Form elements must have labels"}],"elements":[{"tag":"button","role":"button","name":"Place order","css":"body > main > form > button","testid":null,"locator":{"stability":"good"},"risk":{"level":"critical","kind":"money"}},{"tag":"a","role":"link","name":"Home","css":"body > nav > a:nth-of-type(1)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Products","css":"body > nav > a:nth-of-type(2)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Checkout","css":"body > nav > a:nth-of-type(3)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Orders","css":"body > nav > a:nth-of-type(4)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Documents","css":"body > nav > a:nth-of-type(5)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"input","role":"textbox","name":"Email","css":"body > main > form > input:nth-of-type(1)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"textbox"}},{"tag":"input","role":"textbox","name":"","css":"body > main > form > input:nth-of-type(2)","testid":null,"locator":{"stability":"medium"},"risk":{"level":"normal","kind":"textbox"}},{"tag":"input","role":"textbox","name":"","css":"body > main > form > input:nth-of-type(3)","testid":null,"locator":{"stability":"medium"},"risk":{"level":"normal","kind":"textbox"}}]},{"path":"/orders.html","status":200,"scanStatus":"scanned","redirectedTo":"","title":"Orders \u00b7 Demo Shop","a11yError":"","forms":[],"a11y":[],"elements":[{"tag":"button","role":"button","name":"Refund","css":"body > main > table > tbody > tr:nth-of-type(1) > td:nth-of-type(2) > button","testid":"refund-1001","locator":{"stability":"stable"},"risk":{"level":"critical","kind":"money"}},{"tag":"button","role":"button","name":"Cancel order","css":"body > main > table > tbody > tr:nth-of-type(1) > td:nth-of-type(3) > button","testid":null,"locator":{"stability":"good"},"risk":{"level":"critical","kind":"irreversible"}},{"tag":"button","role":"button","name":"Delete order 1002","css":"body > main > table > tbody > tr:nth-of-type(2) > td:nth-of-type(2) > button","testid":null,"locator":{"stability":"good"},"risk":{"level":"critical","kind":"destructive"}},{"tag":"a","role":"link","name":"Home","css":"body > nav > a:nth-of-type(1)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Products","css":"body > nav > a:nth-of-type(2)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Checkout","css":"body > nav > a:nth-of-type(3)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Orders","css":"body > nav > a:nth-of-type(4)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Documents","css":"body > nav > a:nth-of-type(5)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}}]},{"path":"/documents.html","status":200,"scanStatus":"scanned","redirectedTo":"","title":"Documents \u00b7 Demo Shop","a11yError":"","forms":[{"id":"upload-form","role":"","fields":1}],"a11y":[{"impact":"serious","help":"Elements must meet minimum color contrast ratio thresholds"},{"impact":"critical","help":"Form elements must have labels"}],"elements":[{"tag":"button","role":"button","name":"Publish document","css":"body > main > button","testid":null,"locator":{"stability":"good"},"risk":{"level":"critical","kind":"irreversible"}},{"tag":"input","role":null,"name":"Upload a document (PDF or DOCX, max 5 MB)","css":"body > main > form > input","testid":"doc-upload","locator":{"stability":"stable"},"risk":{"level":"high","kind":"document-upload"}},{"tag":"button","role":"button","name":"Upload","css":"body > main > form > button","testid":null,"locator":{"stability":"good"},"risk":{"level":"high","kind":"data-change"}},{"tag":"input","role":null,"name":"","css":"body > main > input","testid":null,"locator":{"stability":"medium"},"risk":{"level":"high","kind":"document-upload"}},{"tag":"a","role":"link","name":"Home","css":"body > nav > a:nth-of-type(1)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Products","css":"body > nav > a:nth-of-type(2)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Checkout","css":"body > nav > a:nth-of-type(3)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Orders","css":"body > nav > a:nth-of-type(4)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Documents","css":"body > nav > a:nth-of-type(5)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Download invoice (PDF)","css":"body > main > p > a","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"document-download"}}]},{"path":"/product-detail.html","status":200,"scanStatus":"scanned","redirectedTo":"","title":"Desk lamp \u00b7 Demo Shop","a11yError":"","forms":[],"a11y":[{"impact":"critical","help":"Images must have alternative text"}],"elements":[{"tag":"button","role":"button","name":"Add to cart","css":"body > main > button","testid":"add-to-cart","locator":{"stability":"stable"},"risk":{"level":"high","kind":"data-change"}},{"tag":"a","role":"link","name":"Home","css":"body > nav > a:nth-of-type(1)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Products","css":"body > nav > a:nth-of-type(2)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Checkout","css":"body > nav > a:nth-of-type(3)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Orders","css":"body > nav > a:nth-of-type(4)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}},{"tag":"a","role":"link","name":"Documents","css":"body > nav > a:nth-of-type(5)","testid":null,"locator":{"stability":"good"},"risk":{"level":"normal","kind":"navigation"}}]}]},{"tool":"qa-discovery","version":"0.2.3","target":"http://localhost:8088","findings":[{"page":"/products.html","category":"locator","severity":"medium","message":"button \"Add to cart\" can only be found by its position in the page (CSS path), which breaks when the layout changes.","suggestion":"Add a data-testid such as data-testid=\"add-to-cart\".","scanStatus":null},{"page":"/products.html","category":"locator","severity":"medium","message":"div \"Add\" can only be found by its position in the page (CSS path), which breaks when the layout changes.","suggestion":"Add a data-testid such as data-testid=\"add\".","scanStatus":null},{"page":"/products.html","category":"accessibility","severity":"high","message":"div \"Add\" looks clickable but is not a button or link, so keyboard and screen reader users cannot use it.","suggestion":"Use a \u003cbutton> element, or add role=\"button\", tabindex=\"0\" and keyboard handlers.","scanStatus":null},{"page":"/checkout.html","category":"locator","severity":"low","message":"button \"Place order\" is a critical action without a test ID; it is found by role, which changes if the text changes.","suggestion":"Add data-testid=\"place-order\".","scanStatus":null},{"page":"/checkout.html","category":"coverage-review","severity":"high","message":"Critical action requiring coverage review (money): button \"Place order\". Coverage not verified: this version does not read your existing tests.","suggestion":"Check whether an existing test already covers this action. If not, complete it in critical.spec.ts and remove test.fixme.","scanStatus":null},{"page":"/checkout.html","category":"accessibility","severity":"critical","message":"Form elements must have labels","suggestion":"https://dequeuniversity.com/rules/axe/4.14/label?application=playwright","scanStatus":null},{"page":"/orders.html","category":"coverage-review","severity":"high","message":"Critical action requiring coverage review (money): button \"Refund\". Coverage not verified: this version does not read your existing tests.","suggestion":"Check whether an existing test already covers this action. If not, complete it in critical.spec.ts and remove test.fixme.","scanStatus":null},{"page":"/orders.html","category":"locator","severity":"low","message":"button \"Cancel order\" is a critical action without a test ID; it is found by role, which changes if the text changes.","suggestion":"Add data-testid=\"cancel-order\".","scanStatus":null},{"page":"/orders.html","category":"coverage-review","severity":"high","message":"Critical action requiring coverage review (irreversible): button \"Cancel order\". Coverage not verified: this version does not read your existing tests.","suggestion":"Check whether an existing test already covers this action. If not, complete it in critical.spec.ts and remove test.fixme.","scanStatus":null},{"page":"/orders.html","category":"locator","severity":"low","message":"button \"Delete order 1002\" is a critical action without a test ID; it is found by role, which changes if the text changes.","suggestion":"Add data-testid=\"delete-order-1002\".","scanStatus":null},{"page":"/orders.html","category":"coverage-review","severity":"high","message":"Critical action requiring coverage review (destructive): button \"Delete order 1002\". Coverage not verified: this version does not read your existing tests.","suggestion":"Check whether an existing test already covers this action. If not, complete it in critical.spec.ts and remove test.fixme.","scanStatus":null},{"page":"/documents.html","category":"locator","severity":"low","message":"button \"Publish document\" is a critical action without a test ID; it is found by role, which changes if the text changes.","suggestion":"Add data-testid=\"publish-document\".","scanStatus":null},{"page":"/documents.html","category":"coverage-review","severity":"high","message":"Critical action requiring coverage review (irreversible): button \"Publish document\". Coverage not verified: this version does not read your existing tests.","suggestion":"Check whether an existing test already covers this action. If not, complete it in critical.spec.ts and remove test.fixme.","scanStatus":null},{"page":"/documents.html","category":"document","severity":"medium","message":"File upload \"Upload a document (PDF or DOCX, max 5 MB)\" accepts .pdf,.docx.","suggestion":"Generated upload tests cover valid, wrong type, empty and oversized files.","scanStatus":null},{"page":"/documents.html","category":"locator","severity":"low","message":"button \"Upload\" is a high action without a test ID; it is found by role, which changes if the text changes.","suggestion":"Add data-testid=\"upload\".","scanStatus":null},{"page":"/documents.html","category":"locator","severity":"low","message":"input \"avatar\" is a high action without a test ID; it is found by name-attribute, which changes if the text changes.","suggestion":"Add data-testid=\"avatar\".","scanStatus":null},{"page":"/documents.html","category":"document","severity":"medium","message":"File upload \"avatar\" has no accepted file types set.","suggestion":"Set the accept attribute and validate the file type on the server.","scanStatus":null},{"page":"/documents.html","category":"accessibility","severity":"high","message":"Elements must meet minimum color contrast ratio thresholds","suggestion":"https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright","scanStatus":null},{"page":"/documents.html","category":"accessibility","severity":"critical","message":"Form elements must have labels","suggestion":"https://dequeuniversity.com/rules/axe/4.14/label?application=playwright","scanStatus":null},{"page":"/product-detail.html","category":"accessibility","severity":"critical","message":"Images must have alternative text","suggestion":"https://dequeuniversity.com/rules/axe/4.14/image-alt?application=playwright","scanStatus":null}]}];
+const desks = [['Nathan','QA lead',54,70,'Review scan limits and prioritize the next checks.'],['Sophia','Business analyst',42,50,'Confirm the expected outcome for each critical action. Existing test coverage is unknown.'],['Ethan','Discovery engineer',61,54,'Check the routes reached and review any redirects, blocked links or missing pages.'],['Olivia','Web QA',28,66,'Review automated accessibility findings. Manual keyboard and screen reader checks are still needed.'],['James','Mobile QA',38,61,'Use these forms as a checklist for touch and keyboard testing. This scan contains no device results.'],['Daniel','Automation engineer',69,62,'Review locator recommendations before adding tests to CI.']];
+const STATUS = {'scanned':'Scanned','application-error':'Application error','not-found':'Page not found','auth-required':'Authentication required','access-denied':'Access denied','client-error':'Request error','timeout':'Incomplete (timeout)','error':'Incomplete (load error)','left-site':'Left the site (blocked)','blocked-action':'Blocked (action link)','redirected':'Redirected'};
+const label = s => STATUS[s] || s;
+const when = s => { const d = new Date(s); return isNaN(d) ? String(s || '') : d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' }); };
+let index = 0, inv, find, rows, source;
+desks.forEach(([n, r, x, y], i) => ['scene', 'team'].forEach(k => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = n; b.title = r; b.setAttribute('aria-label', n + ' – ' + r);
+  b.onclick = () => select(i);
+  if (k === 'scene') { b.className = 'vo-pin'; b.style.left = x + '%'; b.style.top = (y - 34) / .66 + '%'; }
+  $(k).append(b);
+}));
+function show(a, f, isDemo = false) {
+  const pages = a.pages;
+  const valid = pages.filter(p => p.scanStatus === 'scanned' && p.status >= 200 && p.status < 400);
+  const els = valid.flatMap(p => p.elements.map(e => ({ ...e, path: p.path })));
+  const crit = els.filter(e => e.risk && e.risk.level === 'critical');
+  const bad = pages.filter(p => !valid.includes(p));
+  const noA11y = valid.filter(p => p.a11yError);
+  const complete = valid.length > 0 && !bad.length && !noA11y.length && a.scan && a.scan.complete === true;
+  const alt = valid.flatMap(p => p.a11y.map(v => [p.path + ' · ' + v.impact, v.help])).concat(noA11y.map(p => [p.path, 'Accessibility check could not be completed on this page.']));
+  const forms = valid.flatMap(p => (p.forms || []).map(v => [p.path, (v.id || 'form') + ' · ' + v.fields + ' fields']));
+  const loc = f ? f.findings.filter(v => v.category === 'locator').map(v => [v.page, v.message + ' ' + (v.suggestion || '')])
+               : els.filter(e => e.locator && e.locator.stability === 'fragile').map(e => [e.path, e.name || e.css]);
+  const tasks = bad.map(p => [p.path, label(p.scanStatus) + (p.status ? ' · HTTP ' + p.status : '') + (p.redirectedTo ? ' → ' + p.redirectedTo : '')]);
+  if (!complete) tasks.unshift(['Incomplete scan', 'Check access and page limits before drawing conclusions.']);
+  if (crit.length) tasks.push(['Review ' + crit.length + ' critical actions', 'Start with ' + crit[0].path + ' · ' + (crit[0].name || crit[0].risk.kind)]);
+  if (alt.length) tasks.push(['Review ' + alt.length + ' accessibility entries', 'Check impact and confirm manually.']);
+  if (loc.length) tasks.push(['Review ' + loc.length + ' locator entries', 'Open Daniel’s desk for details.']);
+  rows = [tasks,
+    crit.map(e => [e.name || e.risk.kind, e.path + ' · ' + e.risk.kind + ' · ' + (e.testid ? 'Test ID present' : 'No test ID')]),
+    pages.map(p => [p.path, label(p.scanStatus) + (p.status ? ' · HTTP ' + p.status : '') + (p.redirectedTo ? ' → ' + p.redirectedTo : '')]),
+    alt, forms, loc];
+  inv = a; find = f; source = isDemo ? 'Demo project' : 'Local import';
+  $('project').textContent = isDemo ? 'Demo Shop' : a.target;
+  $('mode').textContent = source + ' / QA Discovery';
+  $('meta').textContent = 'Scanned ' + when(a.scannedAt) + ' · ' + (f ? 'Inventory + findings' : 'Inventory only');
+  $('status').textContent = complete ? 'Scan complete' : 'Incomplete scan';
+  $('status').className = 'vo-badge' + (complete ? ' ok' : '');
+  $('stats').replaceChildren();
+  [['Pages scanned', valid.length + ' / ' + pages.length], ['Elements', els.length], ['Critical actions', crit.length], ['Findings', f ? f.findings.length : null]].forEach(([key, val], i) => {
+    const box = document.createElement('div'), s = document.createElement('strong');
+    box.className = 'vo-stat'; s.textContent = i && !valid.length ? 'N/A' : (val ?? 'N/A');
+    box.append(key, s); $('stats').append(box);
+  });
+  $('note').textContent = (isDemo ? 'Fictional shop · ' : 'Local session · ') + (complete ? '' : 'Partial results only · ') + 'Coverage not verified · Virtual roles summarize scan data. No files are uploaded.';
+  select(index);
+}
+function select(i) {
+  index = i;
+  const [n, r, , , desc] = desks[i];
+  $('person').textContent = n; $('role').textContent = r; $('about').textContent = desc;
+  $('tag').textContent = i === 4 ? 'Not tested' : i === 2 ? 'Inventory' : rows[i].length ? 'Review' : 'No entries';
+  $('count').textContent = ['Next steps', 'Critical actions', 'Page inventory', 'Accessibility', 'Forms to check', 'Locator review'][i] + ' · ' + rows[i].length;
+  $('items').replaceChildren();
+  for (const [title, msg] of rows[i]) {
+    const d = document.createElement('div'), b = document.createElement('b');
+    b.textContent = title; d.append(b, document.createElement('br'), String(msg)); $('items').append(d);
+  }
+  $('items').scrollTop = 0;
+  document.querySelectorAll('#vo-team button,#vo-scene .vo-pin').forEach((b, j) => { b.classList.toggle('on', j % 6 === i); b.setAttribute('aria-pressed', j % 6 === i); });
+}
+$('load').onclick = () => { $('files').value = ''; $('error').textContent = ''; $('modal').showModal(); };
+$('cancel').onclick = () => $('modal').close();
+$('open').onclick = async () => {
+  try {
+    const fs = [...$('files').files];
+    if (!fs.length || fs.length > 2) throw Error('Select one inventory and, optionally, one findings file.');
+    const data = await Promise.all(fs.map(async f => JSON.parse(await f.text())));
+    const a = data.find(v => v && Array.isArray(v.pages)), f = data.find(v => v && Array.isArray(v.findings));
+    if (!a || !a.target || !a.scannedAt || !a.pages.every(p => p.path && p.scanStatus && [p.elements, p.a11y].every(Array.isArray)))
+      throw Error('Select an inventory.json from QA Discovery 0.2.2 or later.');
+    if (data.length === 2 && (!f || a === f || f.tool !== 'qa-discovery' || f.target !== a.target || !f.findings.every(v => a.pages.some(p => p.path === v.page))))
+      throw Error('Use matching inventory and findings files from one project.');
+    index = 0; show(a, f); $('modal').close();
+  } catch (e) { $('error').textContent = e instanceof SyntaxError ? 'Invalid JSON. Check your files.' : e.message; }
+};
+$('download').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify({ source, target: inv.target, scannedAt: inv.scannedAt, status: $('status').textContent, coverage: 'Not verified', reviews: rows.map((entries, i) => ({ role: desks[i][1], note: desks[i][4], entries })) }, null, 2)], { type: 'application/json' }));
+  a.download = 'AOC-review.json'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+$('reset').onclick = () => { index = 0; show(demo[0], demo[1], true); };
+show(demo[0], demo[1], true);
+})();
 </script>
 </body>
 </html>
