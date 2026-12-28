@@ -1,0 +1,44 @@
+:root{--ink:#094b5e;--bg:#fffaf2;--btn:#06596c;--line:#d2dedc;--muted:#405e67;--tint:#e1f1ef;--r:24px;--size:18px}
+header{background:white}
+.logo{font: bold 26px Georgia}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400}
+h1{font-size:clamp(42px,5vw,72px)}h2{font-size:31px}h3{font-size:25px}
+.hero{border-radius:36px;background:#d7eeea;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;align-items:center}
+.hero article{padding:clamp(26px,4vw,56px)}
+.hero svg{width:100%;align-self:end}
+.hero p{margin:20px 0 26px}
+.people svg{width:95px}
+.map{background:#f8e7cb;overflow:hidden;position:relative}
+.map svg{width:180px;float:right;margin-left:14px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:14px}
+.calendar button{padding:5px;font-size:15px;border-radius:12px}
+.calendar button:disabled{background:#eef0ed;color:#5a6a6a;cursor:default}
+.steps{display:flex;gap:6px;margin:20px 0}
+.steps span{flex:1;padding:8px 3px;border-top:4px solid #ccbda6;font-size:14px}
+.steps [aria-current]{border-color:var(--ink);font-weight:bold}
+.choice{background:white;border:2px solid var(--line);padding:16px;border-radius:18px;margin:10px 0;cursor:pointer}
+.choice:has(:checked){border-color:var(--btn);background:#edf9f7}
+#booking{max-width:840px;margin:auto}
+#booking h1{font-size:42px}
+#location{color:#b59b82}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.map svg{float:none;display:block;margin:auto}.steps span{font-size:12px}.calendar{gap:2px}}
+
+
+:root{--bg:#fffefa;--ink:#0a2c47;--btn:#004765;--r:6px}
+.logo{font-size:clamp(26px,3vw,43px)}
+.logo svg{display:none}
+header{border-bottom:1px solid #e3ded5}
+nav a[href="book.html"]{background:#004765;color:white;padding:10px 16px;border-radius:5px}
+[data-page=index] main{width:100%;max-width:1600px;margin:0 auto 40px}
+[data-page=index] main> :is(section,h2,.people){width:92%;margin:36px auto}
+.hero{background:#fffefa;grid-template-columns:40% 60%;font-family:Georgia,serif;font-size:clamp(18px,1.5vw,24px)}
+.hero article{padding:3vw}
+.hero h1{font-size:clamp(36px,4.4vw,72px);margin-top:18px;line-height:1.06}
+.clinic{background:url(clinic.webp) 99.6% 27.6%/164.9% auto no-repeat;aspect-ratio:960/490;width:100%}
+.hours{display:flex;justify-content:space-around;gap:16px;flex-wrap:wrap;background:#f2e8d9;padding:22px 4%;font:21px/1.45 Georgia}
+.hours div{flex:1 1 200px}
+.fees{display:grid;grid-template-columns:26% 74%;font:18px/1.45 Georgia}
+.fee{display:grid;grid-template-columns:1.2fr 2fr 75px 90px;gap:10px;padding:14px 0;border-bottom:1px solid #ddd}
+.fee span{font-size:16px}
+.fees a{display:inline-block;margin-top:16px}
+@media(max-width:940px){.hero,.fees{display:block}.hero article{padding:30px 5%}.fee{grid-template-columns:1fr 85px}.fee span:first-of-type{grid-column:1;grid-row:2}}
