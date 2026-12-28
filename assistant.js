@@ -37,16 +37,19 @@
 
   // Each answer uses only what the site already says.
   const A = {
+    demohow: { a: 'Switch Maple Bean Coffee between Buggy and Fixed. Compare the same 12 checks, accessibility findings and trace evidence for both versions.', link: ['qa-demo.html', 'See how the demo works'], chips: ['Do I need Playwright?', 'Can you scan my app?'] },
+    needpw: { a: 'Not to read the report: it is a single page you open in a browser. QA Discovery uses Playwright with TypeScript to open your pages, and the tests it writes are Playwright tests, so your team needs Playwright only to run those tests. We set that up for you.', link: ['qa-demo.html#tests', 'See the demo tests'], chips: ['Can you scan my app?', 'Which tools?'] },
+    scanmine: { a: 'Yes. Send us the address of a staging or test environment. We scan it read-only and send you the report and the draft tests, then we write the expected results with your team. Please don\'t send a production address for the first scan.', link: ['#contact', 'Ask for a scan'], chips: ['Is my data safe?', 'Pricing'] },
     hello: { a: 'Hi! I can answer common questions about AOC Digital Commerce and take you to the right part of the site. What would you like to know?', chips: ['What do you do?', 'Pricing', 'Is my data safe?', 'Show me around'] },
     tour: { a: 'Here is what is on this site. Pick a place and I\'ll take you there.', tour: true },
     services: { a: 'We help startups set up the QA process that fits their stage and budget. We compare the options (developer-owned testing, part-time QA, a QA hire), then set up the framework, the first tests for your most important flows and the CI pipeline, and hand it over so your team can run it.', link: ['#how', 'See how we work'], chips: ['Pricing', 'Which tools?', 'Talk to a person'] },
     pricing: { a: 'We agree on a fixed price for the setup after a short intro call and a review of your product, so you know the cost before any work starts. We don\'t publish fixed prices yet.', link: ['#contact', 'Ask for a quote'], chips: ['How long does it take?', 'Find my QA plan'] },
     timeline: { a: 'It depends on your application and how much is already in place. After the intro call and review, we give you a timeline together with the fixed price.', link: ['#contact', 'Start with an intro call'], chips: ['Pricing', 'What do you do?'] },
     data: { a: 'Our tools run on your machines or in your own CI. Nothing is uploaded to us, and they use no AI. Scans are read-only and we recommend running them on staging. Reports are files you own; you share them only if you want our help.', link: ['privacy.html', 'Read the privacy policy'], chips: ['Do you need our code?', 'Which tools?'] },
-    ai: { a: 'Our tools are rule-based and give the same result every run. They don\'t send your code or data to any AI service. This assistant is rule-based too: it only uses answers written for this site.', chips: ['Is my data safe?', 'Which tools?'] },
+    ai: { a: 'Our tools are rule-based and run without AI services. They don\'t send your code or data to any AI service. This assistant is rule-based too: it only uses answers written for this site.', chips: ['Is my data safe?', 'Which tools?'] },
     code: { a: 'For the setup, yes: we add the tests and the pipeline to your repository, with the access you choose to give. Our scanning tools run on your machines, and nothing is uploaded to us.', chips: ['Is my data safe?', 'Who maintains the tests?'] },
     tools: { a: 'Mostly Playwright for UI tests, Postman, Pytest or REST Assured for APIs, and the CI service you already use. We favour free and open-source tools so you don\'t take on new licence costs. Our own tools include QA Discovery and testid-scan (open source, on npm).', link: ['#tools', 'See our tools'], chips: ['QA Discovery demo', 'Who maintains the tests?'] },
-    discovery: { a: 'QA Discovery scans your staging app read-only on your own machine. It maps pages, forms and actions, flags critical actions such as payments or deletions for coverage review, checks how reliably tests can find each element, runs automated accessibility checks and writes a starter Playwright project.', link: ['qa-discovery-demo.html', 'Open the demo report'], chips: ['Is my data safe?', 'Pricing'] },
+    discovery: { a: 'QA Discovery scans your staging app read-only on your own machine. It maps pages, forms and actions, flags critical actions such as payments or deletions for coverage review, checks how reliably tests can find each element, runs automated accessibility checks and writes a starter Playwright project.', link: ['qa-demo.html', 'See the live demo'], chips: ['How does the demo work?', 'Is my data safe?'] },
     maintain: { a: 'Your team does. We keep the setup small, write a short guide and walk your developers or tester through it, so the tests stay useful after we leave.', chips: ['What do you do?', 'Pricing'] },
     a11y: { a: 'Our scans run automated WCAG 2.1 A/AA checks on every page they visit. Automated checks catch part of the problems, so a manual accessibility review is still needed.', link: ['qa-discovery-demo.html', 'See an example report'], chips: ['Which tools?', 'Talk to a person'] },
     plan: { a: 'The Plan Finder asks five quick questions about your team, budget and releases, and ranks the usual ways a startup handles testing, with cost and upkeep side by side.', link: ['#finder', 'Open the Plan Finder'], chips: ['Pricing', 'Talk to a person'] },
@@ -69,14 +72,16 @@
     contact: ['#contact', 'Contact form'],
     insights: ['insights.html', 'Insights'],
     privacy: ['privacy.html', 'Privacy policy'],
-    demo: ['qa-discovery-demo.html', 'QA Discovery demo report']
+    demo: ['qa-demo.html', 'How the demo works'],
+    report: ['qa-discovery-demo.html', 'QA Discovery demo report'],
+    shop: ['demo-shop/index.html', 'Maple Bean Coffee demo shop']
   };
   const PLACE_WORDS = [
     ['finder', /\b(plan ?finder|finder|quiz|plan)\b/], ['office', /\b(office|desks?|virtual office)\b/],
     ['how', /\b(how (we|you) work|process|steps)\b/], ['tools', /\b(tools?|testid|products?)\b/],
     ['faq', /\b(faq|questions)\b/], ['about', /\b(about|who are you|team|company)\b/],
     ['contact', /\b(contact|form|email|message)\b/], ['insights', /\b(insights?|blog|articles?|posts?)\b/],
-    ['privacy', /\b(privacy|policy)\b/], ['demo', /\b(demo|report|discovery)\b/], ['top', /\b(top|home|start|beginning)\b/]
+    ['privacy', /\b(privacy|policy)\b/], ['shop', /\b(coffee|shop|maple)\b/], ['report', /\b(report|discovery)\b/], ['demo', /\b(demo|how it works)\b/], ['top', /\b(top|home|start|beginning)\b/]
   ];
   const NAV_VERB = /\b(go to|goto|take me|bring me|show me|navigate|open|jump to|scroll to|where is|where's|link to)\b/;
   function placeOf(text) {
@@ -88,6 +93,9 @@
 
   // Keyword rules, checked in order. Each rule lists word stems; the best-scoring intent wins.
   const RULES = [
+    ['needpw', /\b(need|install|installed|require|required|have to)\b.*\bplaywright\b|\bplaywright\b.*\b(need|needed|install|required)\b/],
+    ['scanmine', /\b(scan|test|check|try|run)\b.*\b(my|our)\b.*\b(site|app|apps|website|application|product|platform)\b/],
+    ['demohow', /\b(how (does|did|do|was|is|were)|how it works|explain|made|work)\b.*\b(demo|report|scan|scanned|coffee|shop|maple)\b|\b(coffee|maple bean|demo shop)\b|\bwithout (a |an )?(url|address|link)\b/],
     ['tour', /\b(show me around|tour|menu|sections|what is on (this|the) (site|page)|navigation|navigate)\b/],
     ['human', /\b(human|person|someone|talk|call|meet|contact|email|reach|quote|sales|book)\b/],
     ['pricing', /\b(price|pricing|cost|costs|fee|fees|budget|rate|charge|expensive|cheap|how much)\b/],
@@ -106,10 +114,18 @@
     ['thanks', /\b(thanks|thank you|thx|great|perfect|cool)\b/],
     ['hello', /\b(hi|hello|hey|good (morning|afternoon|evening)|merhaba)\b/]
   ];
+  const topics = [
+    ['Nathan','Where should we start?', 'Start with the customer journey that would cost the most if it broke. Confirm the expected result with your team, then review existing tests before adding new ones.', 'qa-discovery-demo.html#overview','Business overview'],
+    ['Sophia','How do we check a refund?', 'Check both choices. Declining a refund should leave the order unchanged. Confirming should show the new status. Agree on those outcomes before automation.', 'qa-demo.html#tests','Completed tests'],
+    ['Ethan','What can a scan miss?', 'A link crawl can miss signed-in screens, menus and dialogs. Compare the page inventory with the routes your customers use.', 'qa-demo.html#discovery','Discovery walkthrough'],
+    ['Olivia','What needs manual testing?', 'Try the menu with only a keyboard. Check whether every Add control is reachable and works with Enter or Space. Verify field labels with a screen reader.', 'demo-shop/menu.html','Demo menu'],
+    ['James','How do I test mobile checkout?', 'On a phone, check the keyboard for each field and retry after a lost connection. Watch for duplicate orders. This is a checklist, not a device test result.', 'demo-shop/checkout.html','Demo checkout'],
+    ['Daniel','How do we stabilize tests?', 'Use unique accessible names where possible. When repeated controls are hard to distinguish, use a stable test ID and verify the business outcome.', 'qa-demo.html#testid','Locator findings']
+  ];
   const CHIP_INTENT = {
     'What do you do?': 'services', 'Pricing': 'pricing', 'Is my data safe?': 'data', 'Find my QA plan': 'plan',
     'Which tools?': 'tools', 'Talk to a person': 'human', 'How long does it take?': 'timeline',
-    'Do you need our code?': 'code', 'Who maintains the tests?': 'maintain', 'QA Discovery demo': 'discovery', 'Show me around': 'tour'
+    'Do you need our code?': 'code', 'Who maintains the tests?': 'maintain', 'QA Discovery demo': 'discovery', 'Do I need Playwright?': 'needpw', 'Can you scan my app?': 'scanmine', 'How does the demo work?': 'demohow', 'Show me around': 'tour'
   };
 
   function intentOf(text) {
@@ -229,13 +245,27 @@
   }
   function close(focusButton = true) {
     panel.classList.remove('open'); fab.setAttribute('aria-expanded', 'false');
-    if (focusButton) fab.focus();
+    panel.querySelector('.aoc-head b').textContent='Ask AOC';
+    if (focusButton) (returnTo||fab).focus();
+    returnTo=null;
   }
   fab.addEventListener('click', () => panel.classList.contains('open') ? close() : open());
   panel.querySelector('.aoc-x').addEventListener('click', close);
   panel.querySelector('form').addEventListener('submit', e => { e.preventDefault(); ask(input.value); input.value = ''; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) close(); });
 
+  topics.forEach(([name,q,a,url,title],i)=>{
+    CHIP_INTENT[q]='desk'+i;
+    A['desk'+i]={a,link:[url,title],chips:['How does the demo work?','Talk to a person']};
+  });
+  let returnTo;
+  document.addEventListener('aoc-desk',e=>{
+    const t=topics[e.detail]; if(!t)return;
+    returnTo=document.activeElement;
+    panel.querySelector('.aoc-head b').textContent='Ask AOC · '+t[0];
+    add(t[0]+' · Virtual desk. Choose a question below. Links use the Maple Bean Coffee example.','bot');
+    setChips([t[1],'How does the demo work?','Talk to a person']);open();
+  });
   // Exposed for automated tests only.
   window.__aocAssistant = { intentOf, placeOf };
 })();

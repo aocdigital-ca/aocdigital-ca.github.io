@@ -1,0 +1,123 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Maple Bean · Release review | AOC</title>
+<style>
+@font-face{font-family:Manrope;src:url(manrope-latin-500-normal.woff2)}*{box-sizing:border-box}body{background:#f8f6ef;color:#143d33;margin:auto;font:16px/1.55 Manrope,system-ui}header,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{background:#133c30;padding:18px 5%;color:white}a{color:inherit;text-underline-offset:4px}main{width:min(1100px,92%);margin:40px auto}h1,h2{font:normal clamp(36px,5vw,62px)/1.08 Georgia;letter-spacing:-.04em;margin:16px 0}h2{font-size:32px}small{font:bold 12px system-ui;letter-spacing:1.5px;text-transform:uppercase}.btn{display:inline-block;padding:12px 18px;border-radius:30px;background:#174e3b;color:white;text-decoration:none}section{margin:40px auto}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}article,details{border:1px solid #dddcd3;background:#fffefa;padding:24px;border-radius:18px;min-width:0}strong{font:42px Georgia}.row{margin:12px 0}i{display:block;height:10px;background:#eceae1;border-radius:8px;overflow:hidden}i b{display:block;height:100%;background:#20745b}.bad i b{background:#b94930}em{font:bold 14px system-ui;color:#84460a;background:#fff0cd;border-radius:7px;padding:6px 12px}.bad em{background:#ffe4db;color:#932d1b}summary{cursor:pointer;font-weight:bold}details{margin:10px auto;padding:15px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 6px;border-bottom:1px solid #dedbd3}td:last-child{color:#166347}.fail{color:#ad301a}p{max-width:78ch}li{margin-bottom:10px;overflow-wrap:anywhere}footer{padding:32px;background:#eee9db;border-radius:16px}a:focus-visible{outline:3px solid #d59446}@media(max-width:710px){.pair{grid-template-columns:1fr}body{font-size:14px}article{padding:16px}main{margin:18px auto}}
+.cmd{background:#fffefa;border:1px solid #dddcd3;border-radius:12px;padding:14px;overflow:auto;font:13px/1.5 ui-monospace,Menlo,monospace}code{font:13px ui-monospace,Menlo,monospace}.tis{overflow-wrap:anywhere;font-size:14px}.tis h1{font:bold 18px Manrope,system-ui;letter-spacing:0}.tis h2{font:bold 16px Manrope,system-ui;letter-spacing:0;margin:16px 0 6px}
+</style>
+<header><a href="index.html">AOC Digital Commerce</a><a href="index.html#office">Virtual office</a><a href="#technical">Technical workspace</a><a href="#code-scan">Code scan</a></header>
+<main id="overview"><small id="date"></small><h1>Maple Bean Coffee</h1><p>Try the same order in two builds. Add one latte and apply MAPLE10. The first build deducts only 5%. The second applies the promised 10% and rounds the discount to the nearest cent.</p>
+<div class=pair id=cards></div>
+<section id=discovery><h2>What changed?</h2><p id=change></p><p>Release rule: an incomplete scan stops the assessment. Failed scenarios or automated accessibility violations put a release on hold. Unmatched critical actions or outstanding findings require review. A person makes the final decision.</p></section>
+<section id=tests><h2>Scenario results</h2><table><thead><tr><th>Check</th><th>Buggy</th><th>Fixed</th></tr></thead><tbody id=matrix></tbody></table></section>
+<section id=technical><small>Technical workspace</small><h2>Critical action coverage</h2><p>We match literal click and double-click selectors in the test source to completed Playwright trace events on the same page. A click shows interaction only. It cannot prove every outcome was checked.</p><div class=pair id=coverage></div></section>
+<section id=testid><h2>Discovery & accessibility</h2><p>Discovery findings include recommendations and coverage reviews. Some overlap with automated accessibility findings. Each axe rule is counted once per page. Keyboard, screen reader and real device reviews still matter.</p><div id=issues></div></section>
+<section id=code-scan><small>Code scan · testid-scan</small><h2>What the source code shows</h2>
+<p>testid-scan is our open-source scanner (<a href="https://www.npmjs.com/package/testid-scan">on npm</a>). It reads the page files without opening a browser and lists which elements a test can find by role and name, and which ones need a test ID. It takes seconds, so it can run on every pull request.</p>
+<pre class=cmd>cd demo-shop
+npx testid-scan . --all-html --locators</pre>
+<div class=pair><article><small>Result</small><div class=row>Elements in the source<b>79</b></div><div class=row>OK<b>69</b></div><div class=row>To do<b>10</b></div><div class=row>Missing a name<b>2</b></div><div class=row>Need a test ID<b>8</b></div></article>
+<article><small>Why both tools</small><p>The code scan found the unlabelled payment selector and file input, and the repeated "Close" buttons in each page's dialogs. It could not see the product cards or the order buttons: shop.js builds them in the browser, so they are not in the page files. QA Discovery opens the live pages, so it sees them. It skips <code>index.html</code>, which it treats as an app shell.</p></article></div>
+<details><summary>testid-scan report · 10 to do</summary><div class=tis><h1 id="test-id-status-10-to-do-0-to-review-69-ok">Test ID Status: 10 to
+do, 0 to review, 69 OK</h1>
+<p>4 files · 79 elements · 0 test ID violations · 3 accessibility
+findings · role first, test ID where needed · Angular, React, Vue (no
+package.json names Angular, React or Vue, so all three were tried) ·
+scanned 2026-12-28</p>
+<h2 id="checkouthtml-3-to-do">checkout.html (3 to do)</h2>
+<p><strong>To do (3)</strong></p>
+<ul>
+<li>L3 <code>&lt;select&gt;</code>: no accessible name (add visible
+text, a label or aria-label)</li>
+<li>L3, L3 <code>&lt;button&gt;</code> "Close": name "Close" appears
+more than once · give each one its own test ID</li>
+</ul>
+<p><strong>OK (20):</strong> L1 <code>&lt;button&gt;</code> "Buggy", L1
+<code>&lt;button&gt;</code> "Fixed", L1 <code>&lt;a&gt;</code> "Show
+hidden bugs", L1 <code>&lt;a&gt;</code> "QA report", L1
+<code>&lt;a&gt;</code> "Compare results ↗", L2 <code>&lt;a&gt;</code>
+"Maple Bean Coffee", L2 <code>&lt;a&gt;</code> "Menu", L2
+<code>&lt;a&gt;</code> "Orders", L2 <code>&lt;a&gt;</code> "Documents",
+L2 <code>&lt;a&gt;</code> "Bag ( 0 )", L3 <code>&lt;input&gt;</code>
+"Discount code · Try MAPLE10 for 10% off", L3
+<code>&lt;button&gt;</code> "Apply", L3 <code>&lt;input&gt;</code>
+"Email", L3 <code>&lt;input&gt;</code> "Pickup name", L3
+<code>&lt;input&gt;</code> placeholder "Postal code", L3
+<code>&lt;button&gt;</code> "Place order", L3
+<code>&lt;button&gt;</code> "Simulate offline", L3
+<code>&lt;button&gt;</code> "Yes, continue", L3
+<code>&lt;button&gt;</code> "No, go back", L4 <code>&lt;a&gt;</code>
+"Discuss your QA setup →"</p>
+<ul>
+<li>L3 <code>&lt;input&gt;</code> placeholder "Postal code":
+accessibility: has a placeholder but no label: the placeholder
+disappears on input and is not a substitute for a label</li>
+</ul>
+<h2 id="documentshtml-3-to-do">documents.html (3 to do)</h2>
+<p><strong>To do (3)</strong></p>
+<ul>
+<li>L15 <code>&lt;input&gt;</code>: no accessible name (add visible
+text, a label or aria-label)</li>
+<li>L18, L18 <code>&lt;button&gt;</code> "Close": name "Close" appears
+more than once · give each one its own test ID</li>
+</ul>
+<p><strong>OK (17):</strong> L1 <code>&lt;button&gt;</code> "Buggy", L1
+<code>&lt;button&gt;</code> "Fixed", L1 <code>&lt;a&gt;</code> "Show
+hidden bugs", L1 <code>&lt;a&gt;</code> "QA report", L1
+<code>&lt;a&gt;</code> "Compare results ↗", L2 <code>&lt;a&gt;</code>
+"Maple Bean Coffee", L2 <code>&lt;a&gt;</code> "Menu", L2
+<code>&lt;a&gt;</code> "Orders", L2 <code>&lt;a&gt;</code> "Documents",
+L2 <code>&lt;a&gt;</code> "Bag ( 0 )", L7 <code>&lt;input&gt;</code>
+"Upload a purchase order (PDF or DOCX, max 5 MB)", L8
+<code>&lt;button&gt;</code> "Upload", L13 <code>&lt;a&gt;</code>
+"Download invoice 1001 (PDF)", L17 <code>&lt;button&gt;</code> "Publish
+price list", L18 <code>&lt;button&gt;</code> "Yes, continue", L18
+<code>&lt;button&gt;</code> "No, go back", L19 <code>&lt;a&gt;</code>
+"Discuss your QA setup →"</p>
+<h2 id="menuhtml-2-to-do">menu.html (2 to do)</h2>
+<p><strong>To do (2)</strong></p>
+<ul>
+<li>L3, L3 <code>&lt;button&gt;</code> "Close": name "Close" appears
+more than once · give each one its own test ID</li>
+</ul>
+<p><strong>OK (15):</strong> L1 <code>&lt;button&gt;</code> "Buggy", L1
+<code>&lt;button&gt;</code> "Fixed", L1 <code>&lt;a&gt;</code> "Show
+hidden bugs", L1 <code>&lt;a&gt;</code> "QA report", L1
+<code>&lt;a&gt;</code> "Compare results ↗", L2 <code>&lt;a&gt;</code>
+"Maple Bean Coffee", L2 <code>&lt;a&gt;</code> "Menu", L2
+<code>&lt;a&gt;</code> "Orders", L2 <code>&lt;a&gt;</code> "Documents",
+L2 <code>&lt;a&gt;</code> "Bag ( 0 )", L3 <code>&lt;input&gt;</code>
+"Search the menu", L3 <code>&lt;button&gt;</code> "Search", L3
+<code>&lt;button&gt;</code> "Yes, continue", L3
+<code>&lt;button&gt;</code> "No, go back", L4 <code>&lt;a&gt;</code>
+"Discuss your QA setup →"</p>
+<h2 id="ordershtml-2-to-do">orders.html (2 to do)</h2>
+<p><strong>To do (2)</strong></p>
+<ul>
+<li>L12, L12 <code>&lt;button&gt;</code> "Close": name "Close" appears
+more than once · give each one its own test ID</li>
+</ul>
+<p><strong>OK (17):</strong> L1 <code>&lt;button&gt;</code> "Buggy", L1
+<code>&lt;button&gt;</code> "Fixed", L1 <code>&lt;a&gt;</code> "Show
+hidden bugs", L1 <code>&lt;a&gt;</code> "QA report", L1
+<code>&lt;a&gt;</code> "Compare results ↗", L2 <code>&lt;a&gt;</code>
+"Maple Bean Coffee", L2 <code>&lt;a&gt;</code> "Menu", L2
+<code>&lt;a&gt;</code> "Orders", L2 <code>&lt;a&gt;</code> "Documents",
+L2 <code>&lt;a&gt;</code> "Bag ( 0 )", L5 <code>&lt;table&gt;</code>, L8
+<code>&lt;button&gt;</code> "Refund", L9 <code>&lt;button&gt;</code>
+"Cancel order", L10 <code>&lt;button&gt;</code> "Delete order 1003", L12
+<code>&lt;button&gt;</code> "Yes, continue", L12
+<code>&lt;button&gt;</code> "No, go back", L13 <code>&lt;a&gt;</code>
+"Discuss your QA setup →"</p>
+</div></details></section>
+<footer><h2>Which checkout risks matter to your team?</h2><p>Tell us about your product and release schedule. We’ll arrange a conversation by email.</p><a class=btn href="index.html?request=intro#contact">Request an intro call →</a></footer></main>
+<script src="maple.js"></script><script src="demo-shop/results.js"></script><script>
+const el=id=>document.getElementById(id),d=window.reportData,esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+el('date').textContent='Recorded QA demo · Chromium · '+d.date+' UTC'
+for(const [i,key] of ['buggy','fixed'].entries()){
+const [a,f,r]=window.maple[key],name=i?'Fixed':'Buggy',run=d.runs[i],pass=run.checks.filter(Boolean).length,ct=r.critical
+el('cards').innerHTML+='<article class="'+(i?'':'bad')+'"><div class=row><small>'+name+'</small><em>'+r.gate+'</em></div><strong>'+pass+' / '+d.tests.length+'</strong> checks passed<i><b style="width:'+100*pass/d.tests.length+'%"></b></i>'+[['Pages scanned',a.pages.filter(p=>p.scanStatus==='scanned').length],['Elements',a.pages.flatMap(p=>p.elements).length],['Discovery findings',f.findings.length],['Accessibility violations',run.issues.length],['Critical actions clicked',ct.filter(c=>c.hit).length+' / '+ct.length]].map(([k,v])=>'<div class=row>'+k+'<b>'+v+'</b></div>').join('')+'<a class=btn href="demo-shop/index.html?mode='+key+'">Try '+name+' →</a></article>'
+el('coverage').innerHTML+='<article><small>'+name+'</small>'+ct.map(c=>'<div class=row>'+esc(c.name)+'<b>'+(c.hit?'Clicked':'No click evidence')+'</b></div>').join('')+'<a href="'+key+'-technical.html">Inspect generated tests →</a></article>'
+el('issues').innerHTML+='<details><summary>'+name+' · '+f.findings.length+' Discovery findings</summary><ol>'+f.findings.map(v=>'<li><b>'+esc(v.category+' · '+v.page)+'</b><br>'+esc(v.message)+' '+esc(v.suggestion||'')+'</li>').join('')+'</ol></details><details><summary>'+name+' · '+run.issues.length+' axe findings</summary>'+ (run.issues.map(esc).join('<br>')||'None detected in the recorded scan.')+'</details>'
+}
+el('change').textContent='The fixed checkout gives the payment selector a visible label. Discovery now recognizes it as a critical control. This increases the inventory even though the scenario results improved.'
+el('matrix').innerHTML=d.tests.map(([a,n,step],i)=>'<tr><td><b>'+esc(n)+'</b><br>'+esc(step)+'</td>'+d.runs.map(r=>r.checks[i]?'<td>Pass</td>':'<td class=fail>Fail</td>').join('')+'</tr>').join('')
+</script></html>
