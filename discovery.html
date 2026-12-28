@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA Discovery demo · AOC Digital Commerce</title>
+<meta name="description" content="Try the AOC QA Discovery demo: inventory controls, locator issues and critical journeys from saved snapshots, entirely in your browser.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#132b43;font:15px/1.5 'Segoe UI',system-ui,sans-serif}nav,.flex,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav{background:#10273f;color:white;padding:16px 4vw}nav b{font-size:19px;letter-spacing:-.4px}nav strong{color:#6be2c0;letter-spacing:2px}.push{margin-left:auto}button,select,input{font:inherit;border:1px solid #d6dfe7;border-radius:8px;background:white;padding:9px 13px;color:#193b57;max-width:100%}button,select,summary{cursor:pointer}button{font-weight:600}button:hover{background:#e0f6ee}button:focus-visible,summary:focus-visible{outline:3px solid #edac37}nav button{border:0;font-size:14px}.primary{background:#80ebca;color:#103e36}main{max-width:1320px;margin:auto;padding:28px 3vw}h1,h2,p{margin:0}h1{font-size:31px;letter-spacing:-1px}h2{font-size:18px;margin-bottom:5px}p,small{color:#52697d}small{font-size:13px}.tag{border-radius:6px;font-size:12px;padding:4px 9px;font-weight:650;white-space:nowrap;background:#e9f1fe;color:#2455a1}.P0,.bad{color:#a82440;background:#ffebef}.P1,.warn{color:#864807;background:#fff0d6}.P2,.good{color:#09614c;background:#ddf6ed}.P3{background:#edf1f5;color:#41566a}
+.grid,.cards{display:grid;gap:16px;margin:20px 0}.cards{grid-template-columns:repeat(5,1fr)}.grid{grid-template-columns:1.12fr 1fr 1fr}article,details{border:1px solid #dfe6ed;box-shadow:0 3px 7px #17395604;background:white;border-radius:13px;padding:20px;min-width:0}.cards article{padding:15px 18px;border-top:4px solid var(--c)}.cards b{display:block;font-size:33px;letter-spacing:-1px}.ring{width:135px;height:135px;border-radius:50%;display:grid;place-items:center;background:var(--pie)}.ring b{background:white;text-align:center;border-radius:50%;width:103px;line-height:103px;font-size:24px}.legend{flex:1;min-width:110px}.legend div{margin:8px 0}i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}.line{margin:12px 0 4px;font-size:14px;gap:5px}.line b{margin-left:auto}progress{width:100%;height:9px;border:none;background:#edf2f6;display:block;border-radius:6px;overflow:hidden;accent-color:var(--c)}progress::-webkit-progress-bar{background:#edf2f6}progress::-webkit-progress-value{background:var(--c)}progress::-moz-progress-bar{background:var(--c)}.call{border-left:4px solid #d98c21;padding:14px 18px;background:#fff6e6;border-radius:7px;margin-top:18px}.scroll{overflow:auto;max-height:550px;margin-top:15px}table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}td,th{padding:13px 10px;border-bottom:1px solid #e6ebf1;vertical-align:top}td{min-width:110px;max-width:310px;overflow-wrap:anywhere}th{position:sticky;top:0;background:#edf3f7;white-space:nowrap}tbody tr:hover{background:#f6fafc}td small{display:block;margin-top:4px}code,pre{font:13px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}pre{background:#10273f;color:white;padding:14px;border-radius:8px}details{margin-top:16px}summary{font-weight:650}details p{margin:10px 0}#tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:18px}#tabs button{border:none}#tabs [aria-pressed=true]{background:#123c5c;color:white}#help{margin-bottom:28px}#err{color:#a82440;font-weight:bold}#source{overflow-wrap:anywhere}input{width:230px}.quiet{font-size:13px;color:#b9ccda}
+@media(max-width:1000px){.grid{grid-template-columns:1fr 1fr}.cards{grid-template-columns:repeat(3,1fr)}.grid article:last-child{grid-column:1/-1}}@media(max-width:650px){.grid{display:block}.grid article{margin:12px 0}.cards{grid-template-columns:1fr 1fr;gap:8px}.cards article{padding:10px}.quiet{display:none}article{padding:12px}nav .push{margin:0}h1{font-size:25px}.flex>*{max-width:100%}}
+body{background:#f4f6f3;color:#193c33}nav{background:white;color:#154736;border-bottom:1px solid #d9e4dc;padding:14px 3vw}nav strong{color:#0b6749}nav button{border:1px solid #d9e3df}.primary,#tabs [aria-pressed=true]{background:#07543d;color:white}.primary:hover{background:#124637}.quiet{color:#596f65}main{max-width:1600px;padding:20px 3vw}#office{margin:20px 0;display:grid;grid-template-columns:178px minmax(0,1fr) minmax(265px,25%);gap:16px;align-items:start}#office[hidden],#board[hidden]{display:none}.rail button{width:100%;text-align:left;margin:3px 0;border:0;color:#38594b;font-weight:500;padding:11px}.rail .selected{background:#dff2e8;color:#00533d;font-weight:700}.rail{padding:10px}.rail small{display:block;padding:15px 10px 5px;letter-spacing:1px;font-weight:700;font-size:11px}.scene{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;box-shadow:0 4px 14px #17392412}.scene img{display:block;width:100%}.pin{position:absolute;transform:translate(-50%,-100%);background:white;color:#17362c;border:1px solid #ffffff70;border-radius:24px;padding:5px 12px;box-shadow:0 3px 12px #102d2850;font-size:clamp(12px,1.1vw,17px);white-space:nowrap}.pin:before{content:'';background:#1f9265;display:inline-block;width:9px;height:9px;border-radius:10px;margin-right:6px}.pin[aria-pressed=true]{background:#074b37;color:white;outline:3px solid #8ef3ba;z-index:1}.pin[aria-pressed=true]:before{background:#8ef3ba}.pin:after{content:'';position:absolute;bottom:-6px;left:calc(50% - 6px);border:6px solid transparent;border-top-color:inherit;border-bottom:0}.summary{display:flex;gap:10px;padding:12px 17px;background:white;flex-wrap:wrap;border-radius:12px;margin-bottom:12px;justify-content:space-between;color:#43584f;font-size:14px}.summary b{color:#0c513c}.person{display:flex;align-items:center;gap:12px}.initial{background:#e3f1e9;color:#096246;border-radius:50%;display:grid;place-items:center;width:52px;height:52px;font-size:22px;font-weight:700}.person h2{font-size:24px;margin:0}.side hr{border:0;border-top:1px solid #e5eae5;margin:18px 0}.side p{margin:10px 0}.side button{width:100%;margin-top:10px}.side strong{font-size:32px;color:#0a6044;display:block}.side small{color:#4d6657}.side .queue{text-align:left;font-size:14px;font-weight:500}.side .queue b{float:right}.roleline{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.roleline button{padding:6px 9px;font-size:13px}.roleline .active{background:#d8f2e4}#space{min-width:0}
+@media(max-width:1100px){#office{grid-template-columns:minmax(0,1fr) 275px}.rail{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px}.rail button{width:auto;font-size:14px;padding:6px}.rail small{display:none}}@media(max-width:760px){#office{display:block}.rail{margin-bottom:10px}.side{margin-top:12px}.pin{padding:4px 7px;font-size:12px}.pin:before{width:6px;height:6px}.summary{font-size:13px}.side hr{margin:12px 0}nav button{font-size:13px;padding:7px 10px}}
+</style>
+<nav><a href="index.html" style="color:inherit;text-decoration:none;display:flex;gap:10px;align-items:center"><strong>AOC</strong><b>QA Office</b></a><a href="index.html" style="color:#0b6749;font-size:14px;font-weight:600">← Back to site</a><button id="goOffice">Virtual Office</button><button id="goBoard">Dashboard</button><button class="push" id="demo">Load demo</button><button id="download">Copy JSON</button><button class="primary" id="pick">Import snapshots</button><input type="file" hidden multiple accept=".json,.html,.htm" id="files"></nav>
+<main><div class="flex"><h1 id="heading">Application overview</h1><span id="source" class="tag"></span><select class="push" id="scope" aria-label="Page"></select></div>
+<p id="subtitle">Review observed controls, locator quality and critical journeys without uploading your files.</p>
+<div id="err" role="alert"></div><div id="office"><article id="rail" class="rail"><small>WORKSPACE</small><button class="selected" onclick="office()">Virtual Office</button><button onclick="openTab(0)">Dashboard</button><small>DISCOVERY</small></article>
+<div id="space"><div class="summary" id="officeStats"></div><div id="scene" class="scene"><img alt="AOC QA team working at six desks. Select an employee by name." src="office.jpg"></div><div class="roleline" id="roleline"></div></div>
+<article class="side" id="person"></article></div><div hidden id="board"><div id="metrics"></div>
+<article><div id="tabs"></div><div class="flex"><input type="search" id="search" placeholder="Search current table" aria-label="Search current table"><select id="filter" aria-label="Filter table"></select><small id="count" class="push" aria-live="polite"></small></div>
+<div class="scroll"><table><thead id="columns"></thead><tbody id="rows"></tbody></table></div><div class="flex"><button id="prev">Previous</button><button id="next">Next</button></div></article>
+</div><details id="help"><summary>Import guide · How the numbers are calculated</summary>
+<p>Choose one or more saved HTML files or JSON snapshots. An import replaces the demo. One HTML file is one observed state. The page key defaults to its filename. Use JSON with the same page name for several states. Counts include repeated controls across snapshots. No navigation, scripts or remote resources are needed.</p>
+<p>JSON accepts an array of elements, a single page or a pages array. Add journeys explicitly to compare declared test mappings. Example:</p>
+<pre>{"pages":[{"page":"Orders","state":"Checkout","elements":[
+  {"tag":"button","text":"Confirm order","testId":"confirm-order"},
+  {"tag":"input","ariaLabel":"Delivery date","id":"date-1781234567"}
+],"journeys":[{"name":"Confirm purchase","priority":"P0","tests":["TC-101"]}]}]}</pre>
+<p>HTML inventory uses selected native controls, interactive ARIA roles, contenteditable and nonnegative tabindex. Explicitly hidden markup is excluded. CSS visibility, rendered accessibility names, frames, shadow roots and client-side changes cannot be verified from static markup. Use a saved rendered snapshot. Never include credentials or private customer data. Copied JSON may contain text and IDs.</p>
+<p>Missing test IDs are review hints. A stable role and name may already be sufficient. Duplicate IDs are checked inside one snapshot. Dynamic IDs are pattern matches, not proven instability. Locator suggestions need runtime verification. Use data-automation-id as your Playwright testIdAttribute if applicable.</p>
+<p>Critical mapping = P0 journeys with at least one supplied test ID ÷ all declared P0 journeys. A mapping does not prove a passing test. User behavior is not inferred from activity logs. Priority suggestions for controls are keyword heuristics for QA review. They never change declared journey priority. Each journey entry counts once per supplied record.</p>
+</details></main>
+<script>
+const $=id=>document.getElementById(id),palette=['#147b68','#3574c0','#7958ba','#c57c15','#698096'];
+const text=x=>String(x??'').trim().replace(/\s+/g,' ').slice(0,200);
+const esc=x=>text(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const badge=(v,c='')=>'<span class="tag '+c+'">'+esc(v)+'</span>';
+function htmlPage(raw,name){
+ const t=document.createElement('template');t.innerHTML=raw;
+ const attr=(e,k)=>e.getAttribute(k)||'';
+ const labels=new Map(Array.from(t.content.querySelectorAll('label[for]'),l=>[l.htmlFor,l.textContent]));
+ const selector='button,a[href],input,textarea,select,summary,[contenteditable=true],[tabindex],[role]';
+ const elements=[];
+ for(const e of t.content.querySelectorAll(selector)){
+ if(e.closest('[hidden],[inert],[aria-hidden=true],input[type=hidden]'))continue;
+ const role=attr(e,'role');
+ if(!e.matches('button,a[href],input,textarea,select,summary,[contenteditable=true]')&&e.tabIndex<0&&!/^(button|link|tab|checkbox|radio|combobox|textbox|switch|option|menuitem|slider|spinbutton|searchbox|listbox)$/.test(role))continue;
+ elements.push({tag:e.localName,role,id:e.id,type:attr(e,'type'),ariaLabel:attr(e,'aria-label'),text:labels.get(e.id)||e.closest('label')?.textContent||attr(e,'placeholder')||(!e.matches('select,textarea,input,[contenteditable]')?e.textContent:''),testId:attr(e,'data-testid'),automationId:attr(e,'data-automation-id')});
+ }
+ return {page:name,elements};
+}
+function parseJSON(v,name){
+ if(Array.isArray(v))return v.length&&Array.isArray(v[0]?.elements)?v:[{page:name,elements:v}];
+ return v?.pages??[v];
+}
+function risk(v){
+ if(/delete|publish|payment|checkout|permission|sign in|login|refund|sil\b|yayınla|ödeme/i.test(v))return 'P0';
+ if(/save|upload|create|submit|send|edit|kaydet|gönder/i.test(v))return 'P1';
+ if(/search|filter|sort|ara\b/i.test(v))return 'P2';
+ return 'Review';
+}
+function analyze(input){
+ if(!Array.isArray(input)||!input.length||input.length>200)throw Error('Provide 1–200 snapshots.');
+ let n=0;
+ return input.map((p,j)=>{
+ if(!Array.isArray(p?.elements)||!Array.isArray(p.journeys??[]))throw Error('Expected an elements array. See import guide.');
+ n+=p.elements.length+(p.journeys?.length||0);if(n>25000)throw Error('Limit is 25,000 records per import.');
+ const page=text(p.page||p.title||('Page '+(j+1))),state=text(p.state||'Default');
+ const ids=new Map(),ts=new Map(),inc=(m,k)=>{if(k)m.set(k,(m.get(k)||0)+1)};
+ const elements=p.elements.map(e=>{
+ if(!e||typeof e!=='object'||!(e.tag||e.tagName||e.role))throw Error('Each control needs a tag or role.');
+ const tag=text(e.tag||e.tagName||e.role).toLowerCase(),id=text(e.id),a=text(e.automationId||e['data-automation-id']),testId=text(e.testId||e['data-testid'])||a;
+ const attr=text(e.testId||e['data-testid'])?'data-testid':'data-automation-id';
+ const name=text(e.ariaLabel||e['aria-label']||e.label||e.text||e.placeholder||e.name);
+ const type=text(e.type).toLowerCase(),role=text(e.role)||({button:'button',a:'link',textarea:'textbox',select:'combobox',input:({checkbox:'checkbox',radio:'radio',submit:'button',button:'button',number:'spinbutton',search:'searchbox',text:'textbox',email:'textbox','':'textbox'}[type]||'')})[tag]||'';
+ inc(ids,id);if(testId)inc(ts,attr+':'+testId);
+ return {tag,role,name,id,testId,attr};
+ });
+ for(const e of elements){
+ const flags=[],dup=ts.get(e.attr+':'+e.testId)>1;
+ if(!e.testId)flags.push('Missing test ID');
+ if(dup)flags.push('Duplicate test ID');
+ if(ids.get(e.id)>1)flags.push('Duplicate DOM ID');
+ if(/\d{6,}|[a-f\d]{8}-[a-f\d]{4}-/i.test(e.id))flags.push('Dynamic ID hint');
+ if(!e.name)flags.push('Check name');
+ e.flags=flags;e.priority=risk(e.name+' '+e.testId);
+ const q=JSON.stringify;
+ e.locator=e.testId&&!dup?'getByTestId('+q(e.testId)+')':e.role&&e.name?'getByRole('+q(e.role)+', { name: '+q(e.name)+', exact: true })':'Inspect manually';
+ }
+ const journeys=(p.journeys||[]).map(x=>{
+ if(!x?.name||!Array.isArray(x.tests??[]))throw Error('Invalid journey. See import guide.');
+ return {name:text(x.name),priority:/^P[0-3]$/.test(x.priority)?x.priority:'Review',tests:(x.tests||[]).map(text).filter(Boolean)};
+ });
+ return {page,state,elements,journeys};
+ });
+}
+function demoData(){
+ return [
+ ['Authentication','Sign in','Email|Password|Sign in|Forgot password|Remember me','Sign in with valid credentials|Reject incorrect password'],
+ ['Product catalog','Create','Product name|Create product|Save draft|Cancel|Add image|Delete image|Save draft','Save a draft product|Prevent unauthorized deletion'],
+ ['Checkout','Payment','Place order|Confirm payment|Cancel|Apply coupon|Select shipping','Place an order|Cancel payment'],
+ ['Permissions','Edit','User search|Edit permission|Save permissions|Remove access|Cancel','Remove editor access|Block unauthorized changes'],
+ ['Orders','Refund','Upload receipt|Refund reason|Save|Cancel|Download invoice','Refund an order|Recover interrupted upload'],
+ ['Search','Results','Search products|Filter|Sort|Reset|Open product|Next page','Find a product|Reset filters']
+ ].map(([page,state,names,flows],i)=>({page,state,elements:names.split('|').map((name,j)=>({tag:j===0&&i!==2?'input':'button',text:name,testId:j===3?'':name.toLowerCase().replaceAll(' ','-'),id:j===1?'control-1782234567':''})),journeys:flows.split('|').map((name,j)=>({name,priority:i<4?'P0':i===4?'P1':'P2',tests:j&&[1,3,4].includes(i)?[]:['TC-'+(100+i*2+j)]}))}));
+}
+function summary(data){
+ const all=data.flatMap(p=>p.elements),flows=data.flatMap(p=>p.journeys),critical=flows.filter(v=>v.priority==='P0'),mapped=critical.filter(v=>v.tests.length);
+ const checks=['Missing test ID','Duplicate test ID','Duplicate DOM ID','Dynamic ID hint','Check name'];
+ return {all,flows,critical,mapped,checks,issues:all.filter(e=>e.flags.length),gap:critical.length-mapped.length};
+}
+let data=[],tab=0,offset=0,example=true;
+const labels=['Page inventory','Controls','Locator checks','User journeys','Critical gaps'];
+const heads=[['Page','State','Controls','With test ID','Review hints¹','Journeys'],['Page / State','Control','Name','Test ID','Suggested priority','Locator candidate'],['Page / State','Control','Test ID / DOM ID','Findings','Next step'],['Page / State','Journey','Priority','Test mappings','Status'],['Page / State','Critical journey','Priority','Next step']];
+function bar(name,v,max,c){return '<div class="line">'+esc(name)+'<b>'+v+'</b></div><progress aria-label="'+esc(name)+'" max="'+Math.max(1,max)+'" value="'+v+'" style="--c:'+c+'"></progress>'}
+function current(){return data.filter(p=>!$('scope').value||p.page===$('scope').value)}
+function show(){
+ const d=current(),{all,flows,critical,mapped,checks,issues,gap}=summary(d),n=all.length;
+ const types=['button','input','a','select'],counts=types.map(k=>all.filter(x=>x.tag===k).length);counts.push(n-counts.reduce((a,b)=>a+b,0));
+ let angle=0;const stops=counts.map((v,i)=>palette[i]+' '+angle+'% '+(angle+=100*v/(n||1))+'%');
+ const rate=critical.length?Math.round(100*mapped.length/critical.length)+'%':'—';
+ const cards=[['Observed pages',new Set(d.map(p=>p.page)).size,d.length+' snapshots'],['Controls',n,all.filter(e=>e.testId).length+' with a test ID'],['Review hints¹',issues.length,'Controls to inspect'],['P0 journeys',flows.length?critical.length:'—',flows.length+' journeys supplied'],['P0 mapping',rate,critical.length?mapped.length+' of '+critical.length+' linked':'No declared P0 journeys']];
+ $('metrics').innerHTML='<div class="call"><b>'+(gap?gap+' critical journeys have no linked test':!critical.length?'Critical coverage is unknown':'All declared P0 journeys have test links')+'</b> &nbsp; '+(gap?'Review the missing mappings before release.':!critical.length?'Import journey metadata to measure coverage.':'Verify the linked tests actually ran and passed.')+' <button id="inspect">'+(gap?'Review gaps':'View journeys')+'</button></div><div class="cards">'+cards.map(([a,b,c],i)=>'<article style="--c:'+palette[i]+'">'+a+'<b>'+b+'</b><small>'+c+'</small></article>').join('')+'</div><div class="grid"><article><h2>Control mix</h2><small>Across selected snapshots</small><div class="flex" style="margin-top:14px"><div class="ring" style="--pie:'+(n?'conic-gradient('+stops.join(',')+')':'#edf2f6')+'"><b>'+n+'</b></div><div class="legend">'+['Buttons','Inputs','Links','Selects','Other'].map((v,i)=>'<div><i style="background:'+palette[i]+'"></i>'+v+'<b style="float:right">'+counts[i]+'</b></div>').join('')+'</div></div></article><article><h2>Locator checks</h2><small>¹ One control can trigger multiple hints.</small>'+checks.map((k,i)=>bar(k,all.filter(e=>e.flags.includes(k)).length,n,i===1||i===2?'#be3950':palette[1])).join('')+'</article><article><h2>Journey mapping</h2><small>Linked tests / declared journeys</small>'+(!flows.length?'<p>No journey metadata supplied.</p>':['P0','P1','P2','P3','Review'].map(k=>{const a=flows.filter(x=>x.priority===k);if(!a.length)return '';return bar(k+' · '+a.filter(x=>x.tests.length).length+' of '+a.length+' linked',a.filter(x=>x.tests.length).length,a.length,palette[0])}).join(''))+'<p style="margin-top:16px">Priorities on controls are suggestions. Only declared journeys affect mapping.</p></article></div>';
+ $('inspect').onclick=()=>{selectTab(gap?4:3);$('tabs').scrollIntoView()};selectTab(tab);refreshOffice();
+}
+function selectTab(i){
+ tab=i;offset=0;$('search').value='';$('tabs').replaceChildren();
+ labels.forEach((v,j)=>{const b=document.createElement('button');b.textContent=v;b.setAttribute('aria-pressed',j===i);b.onclick=()=>selectTab(j);$('tabs').append(b)});
+ const options=[[],['P0','P1','P2','Review'],summary([]).checks,['Linked','Unmapped'],[]][i];
+ $('filter').hidden=!options.length;$('filter').replaceChildren(new Option('All findings',''),...options.map(k=>new Option(k,k)));table()
+}
+function table(){
+ let list=[];
+ const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
+ for(const p of current()){
+ const where=esc(p.page)+'<small>'+esc(p.state)+'</small>';
+ if(tab===0)list.push([esc(p.page),esc(p.state),p.elements.length,p.elements.filter(e=>e.testId).length,p.elements.filter(e=>e.flags.length).length,p.journeys.length||'—']);
+ if(tab===1||tab===2)for(const e of p.elements){
+ if(tab===1&&(!f||e.priority===f))list.push([where,esc(e.tag),esc(e.name||'—'),esc(e.testId||'—')+'<small>'+esc(e.testId?e.attr:'')+'</small>',badge(e.priority,e.priority),'<code>'+esc(e.locator)+'</code>']);
+ if(tab===2&&e.flags.length&&(!f||e.flags.includes(f)))list.push([where,esc(e.name||e.tag),esc(e.testId||'—')+'<small>'+esc(e.id||'—')+'</small>',e.flags.map(v=>badge(v,v.includes('Duplicate')?'bad':'warn')).join(' '),e.flags.some(v=>v.includes('Duplicate'))?'Check uniqueness within this state.':!e.name?'Verify accessible name.':'Verify role and name across runs.']);
+ }
+ if(tab>=3)for(const a of p.journeys){
+ const status=a.tests.length?'Linked':'Unmapped';
+ if(tab===3&&(!f||f===status))list.push([where,esc(a.name),badge(a.priority,a.priority),esc(a.tests.join(', ')||'—'),badge(status,a.tests.length?'good':'warn')]);
+ if(tab===4&&a.priority==='P0'&&!a.tests.length)list.push([where,esc(a.name),badge('P0','P0'),'Check existing tests before adding a case.']);
+ }}
+ if(q)list=list.filter(row=>row.join(' ').replace(/<[^>]+>/g,' ').toLowerCase().includes(q));
+ $('columns').innerHTML='<tr>'+heads[tab].map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+ $('rows').innerHTML=list.slice(offset,offset+30).map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="6">'+(tab>=3&&!summary(current()).flows.length?'No journey data. See the import guide.':'No matching records.')+'</td></tr>';
+ $('count').textContent=(list.length?offset+1:0)+'–'+Math.min(offset+30,list.length)+' of '+list.length;
+ $('prev').disabled=!offset;$('next').disabled=offset+30>=list.length;document.querySelector('.scroll').scrollTop=0;
+}
+function load(input,sample){
+ const next=analyze(input);data=next;example=sample;tab=0;
+ $('scope').replaceChildren(new Option('All pages',''),...Array.from(new Set(data.map(v=>v.page)),v=>new Option(v,v)));
+ $('source').textContent=sample?'Demo · Synthetic data':'Imported · Local only';$('err').textContent='';show()
+}
+$('pick').onclick=()=>$('files').click();$('demo').onclick=()=>load(demoData(),true);
+$('files').onchange=async e=>{
+ const files=[...e.target.files];if(!files.length)return;
+ try{if(files.length>200||files.reduce((n,x)=>n+x.size,0)>10000000)throw Error('Import up to 200 files or 10 MB total.');
+ const pages=[];
+ for(const x of files){const raw=await x.text(),name=x.name.replace(/\.[^.]+$/,'');
+ if(/\.json$/i.test(x.name))pages.push(...parseJSON(JSON.parse(raw),name).map(p=>({...p,page:p?.page||p?.title||name})));
+ else if(/\.html?$/i.test(x.name))pages.push(htmlPage(raw,name));else throw Error('Select HTML or JSON.')}
+ load(pages,false)
+ }catch(ex){$('err').textContent='Import failed. '+(ex instanceof SyntaxError?'Invalid JSON.':ex.message)+' Previous data retained.'}finally{e.target.value=''}
+};
+$('scope').onchange=show;$('search').oninput=$('filter').onchange=()=>{offset=0;table()};
+$('prev').onclick=()=>{offset-=30;table()};$('next').onclick=()=>{offset+=30;table()};
+$('download').onclick=async()=>{const t=JSON.stringify({demo:example,pages:current().map(p=>({...p,elements:p.elements.map(e=>e.attr==='data-automation-id'?{...e,testId:'',automationId:e.testId}:e)}))},null,2);const b=$('download');try{await navigator.clipboard.writeText(t);b.textContent='Copied JSON'}catch(e){b.textContent='Copy failed'}setTimeout(()=>b.textContent='Copy JSON',2000)};
+const team=[
+ ['Sophia','Business Analyst',3,'Journey mapping','Check which declared user journeys link to tests. A test link alone cannot prove a pass.'],
+ ['Alex','Code Reviewer',2,'Locator review','Inspect duplicate IDs and unstable selectors before updating the automation.'],
+ ['Lucas','Web QA Engineer',1,'Web controls','Review interactive elements and suggested Playwright locators. Confirm candidates in the browser.'],
+ ['Mia','QA Validation Engineer',4,'Critical coverage','Check whether each P0 journey has a linked test. Confirm the business priority with the product owner.'],
+ ['Grace','QA Analyst',0,'Page inventory','Compare saved page states. Unobserved screens are outside this inventory.'],
+ ['Nathan','QA Director',-1,'Quality overview','Review the selected snapshots, prioritize missing test mappings and inspect locator findings.']
+];
+const positions=[[35,32],[66,34],[28,44],[82,46],[13,52],[55,58]];
+let chosen=5;
+function openTab(i){
+ $('office').hidden=true;$('board').hidden=false;$('heading').textContent='Application overview';
+ $('subtitle').textContent='Use the page selector to narrow the analysis. All processing stays in this browser.';
+ selectTab(Math.max(0,i));window.scrollTo(0,0);
+}
+function office(){
+ $('office').hidden=false;$('board').hidden=true;$('heading').textContent='Virtual Office';$('subtitle').textContent='Choose a desk to explore the current snapshot analysis.';
+ refreshOffice();window.scrollTo(0,0)
+}
+function refreshOffice(){
+ const d=current(),{all,flows,critical,mapped,issues,gap}=summary(d);
+ const [name,role,index,title,description]=team[chosen];
+ const values=[flows.length||'—',issues.length,all.length,critical.length?gap:'—',d.length,critical.length?Math.round(100*mapped.length/critical.length)+'%':'—'];
+ const units=['declared journeys','controls to inspect','observed controls','unmapped P0 journeys','saved snapshots','P0 test mapping'];
+ $('officeStats').innerHTML='<b>'+new Set(d.map(x=>x.page)).size+' pages</b><b>'+all.length+' controls</b><b>'+issues.length+' to review</b><b>'+(critical.length?gap:'—')+' P0 gaps</b>';
+ $('person').innerHTML='<div class="person"><div class="initial">'+name[0]+'</div><div><h2>'+name+'</h2><small>'+role+'</small></div></div><hr><small>REVIEW AREA</small><h2>'+title+'</h2><strong>'+values[chosen]+'</strong><small>'+units[chosen]+'</small><p>'+description+'</p>'+(chosen===5&&!critical.length?'<p>No P0 journey data supplied.</p>':'')+'<button class="primary" id="deskOpen">Open '+title.toLowerCase()+' →</button><hr><h2>Review queue</h2><button class="queue" id="p0">Critical gaps <b>'+(critical.length?gap:'—')+'</b></button><button class="queue" id="checks">Locator hints <b>'+issues.length+'</b></button><button class="queue" id="journeys">Linked P0 tests <b>'+mapped.length+' / '+critical.length+'</b></button><hr><small>Local analysis · Team members are navigation shortcuts. No live agents or API calls.</small>';
+ $('deskOpen').onclick=()=>openTab(index);$('p0').onclick=()=>openTab(4);$('checks').onclick=()=>openTab(2);$('journeys').onclick=()=>openTab(3);
+ team.forEach((_,j)=>{$('pin'+j).setAttribute('aria-pressed',j===chosen);$('role'+j).classList.toggle('active',j===chosen)})
+}
+team.forEach(([n,r],i)=>{
+ for(const container of ['scene','roleline']){
+ const b=document.createElement('button'),pin=container==='scene';
+ b.id=(pin?'pin':'role')+i;b.textContent=pin?n:r;b.title=n+' · '+r;
+ if(pin){b.className='pin';b.style.left=positions[i][0]+'%';b.style.top=positions[i][1]+'%'}
+ b.onclick=()=>{chosen=i;refreshOffice();if(matchMedia('(max-width:760px)').matches)$('person').scrollIntoView({block:'nearest'})};$(container).append(b)
+ }
+});
+$('goOffice').onclick=office;$('goBoard').onclick=()=>openTab(0);
+labels.forEach((label,i)=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>openTab(i);$('rail').append(b)});
+
+load(demoData(),true);office();
+</script></html>

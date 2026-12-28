@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aocdigital-ca.github.io/sitemap.xml

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AOC Digital Commerce · QA setup for startups</title>
+<meta name="description" content="AOC Digital Commerce sets up QA for startups, sized to your budget. Local, rule-based testing tools with no AI, so your code and data stay in your environment. Based in Toronto.">
+<link rel="canonical" href="https://aocdigital-ca.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AOC Digital Commerce · QA setup for startups">
+<meta property="og:description" content="The right QA setup for your startup, sized to your budget. Local tools, no AI, your data stays with you.">
+<meta property="og:url" content="https://aocdigital-ca.github.io/">
+<meta property="og:image" content="https://aocdigital-ca.github.io/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--navy:#0d3b2e;--teal:#34c99a;--tealdk:#0b7a5a;--bg:light-dark(#ffffff,#082a20);--soft:light-dark(#eef5f1,#123b2f);--ink:light-dark(#0d3b2e,#e8f0f6);--mut:light-dark(#4a6358,#a9c7ba);--line:light-dark(#d6e6de,#2a5c4a);--link:light-dark(#0b7a5a,#34c99a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(28px,3.6vw,40px)}
+p{margin:0 0 14px}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{color:var(--mut);max-width:42em;font-size:17px;margin-bottom:28px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--navy);color:#fff}
+header .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:17px}
+nav{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap}
+nav a{text-decoration:none;opacity:.85;font-weight:500;padding:8px 0}
+nav a:hover{opacity:1;color:var(--teal)}
+</style>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="AOC Digital Commerce home">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#0d3b2e"/><circle cx="20" cy="20" r="12" fill="none" stroke="#34c99a" stroke-width="3"/><path d="M14 20.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      AOC Digital Commerce
+    </a>
+    <nav aria-label="Main">
+      <a href="#office">QA office</a>
+      <a href="#finder">Plan finder</a>
+      <a href="#tools">Our tools</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{background:#fdf6ec;color:#0d3b2e;position:relative;text-align:center;padding:0}
+.hero img{display:block;width:100%;height:auto;max-width:1600px;margin:-15% auto 0}
+.hero .intro{position:relative;z-index:1;padding:clamp(28px,4.5vw,64px) max(5vw,16px) 0;max-width:900px;margin:0 auto}
+.hero h1{font-size:clamp(32px,4.4vw,56px);color:#0d3b2e;margin:0 0 12px}
+.hero p{color:#3f5a4e;font-size:clamp(16px,1.4vw,18px);margin:0 auto;max-width:46em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;justify-content:center}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;text-decoration:none;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.p{background:var(--teal);color:#0d3b2e}.btn.p:hover{background:#6be2c0}
+.btn.g{border:1.5px solid #5d8f7a;color:#fff;background:none}.btn.g:hover{border-color:var(--teal)}
+.hero .btn.p{background:#0d3b2e;color:#fff}.hero .btn.p:hover{background:#145240}
+.hero .btn.g{color:#0d3b2e;border-color:#0d3b2e}
+@media(max-width:900px){.hero img{margin-top:-6%;-webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}}
+</style>
+<section class="hero" id="top">
+  <div class="intro">
+    <h1>The right QA setup for your startup, sized to your budget</h1>
+    <p>We compare the ways you could handle testing and set up the one that fits your team and budget. Our tools run on your machines, use no AI, and your data never leaves your environment.</p>
+    <div class="cta">
+      <a class="btn p" href="#finder">Find your QA plan</a>
+      <a class="btn g" href="#office">Meet the office</a>
+    </div>
+  </div>
+  <img src="office-wide.jpg" width="1672" height="941" alt="Bright open-plan office with six people working at desks, a glass meeting room on the left and a lounge on the right">
+</section>
+
+<style>
+#office{background:var(--navy);color:#fff}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr) 300px;background:#f4f7fa;color:#0d3b2e;border-radius:20px;overflow:hidden;border:1px solid #2a5c4a;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.side{background:#0d3b2e;color:#dce7f0;padding:16px 10px;display:flex;flex-direction:column;gap:2px}
+.side .lg{display:flex;align-items:center;gap:8px;font-weight:800;color:#fff;padding:4px 8px 14px}
+.side .lg small{display:block;font-weight:500;font-size:12px;color:#93b3a5}
+.side a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:600}
+.side a:hover{background:#145240}
+.side a.on{background:#34c99a;color:#0d3b2e}
+.side svg{width:18px;height:18px;flex:none}
+.side .me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 8px 2px;border-top:1px solid #2a5c4a}
+.side .me b{display:block;color:#fff;font-size:14px}.side .me span{font-size:12px;color:#93b3a5}
+.main{padding:14px 16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top h3{margin:0;font-size:24px;color:#0d3b2e}
+.demo{background:#e3e9ef;color:#4a6358;font-size:12px;font-weight:800;padding:3px 10px;border-radius:6px}
+.newt{margin-left:auto;background:#f26b3a;color:#fff;border:0;border-radius:10px;min-height:40px;padding:0 16px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.stats{display:flex;gap:16px;flex-wrap:wrap;background:#fff;border:1px solid #e1e8ee;border-radius:10px;padding:8px 14px;font-size:14px;font-weight:600}
+.stats i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.scene{background:linear-gradient(#eaf2f7,#f8fbfd);border:1px solid #e1e8ee;border-radius:12px;overflow:hidden}
+.scene svg{display:block;width:100%;height:auto}
+.scene{position:relative}
+.scene img{display:block;width:100%;height:auto}
+.pin{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#0d3b2e;border:0;border-radius:999px;padding:6px 12px;font:inherit;font-weight:800;font-size:clamp(11px,1vw,14px);white-space:nowrap;cursor:pointer;box-shadow:0 3px 12px rgba(16,45,40,.35);display:flex;align-items:center;gap:6px}
+.pin i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.pin::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fff}
+.pin.on{background:#f26b3a;color:#fff;outline:3px solid #ffd2bf}
+.pin.on::after{border-top-color:#f26b3a}
+.pin:focus-visible{outline:3px solid #34c99a}
+@media(max-width:600px){.pin{padding:4px 8px;font-size:11px}}
+.prs{cursor:pointer}
+.prs .ring{opacity:0}
+.prs:hover .ring,.prs:focus-visible .ring,.prs.on .ring{opacity:1}
+.act{background:#fff;border:1px solid #e1e8ee;border-radius:12px;padding:10px 14px}
+.act h4{margin:0 0 6px;font-size:16px}
+.act #log>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid #eef2f5;font-size:14px}
+.act span{color:#6b7f92}
+.rp{background:#fff;border-left:1px solid #e1e8ee;padding:16px;display:flex;flex-direction:column;gap:12px}
+.who{display:flex;gap:12px;align-items:center}
+.who img{width:68px;height:68px;flex:none;border-radius:50%;object-fit:cover;border:3px solid}
+.who h4{margin:0;font-size:20px}
+.who p{margin:0;color:#4a6358;font-size:14px}
+.pill{display:inline-block;font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;margin-top:4px}
+.req{border:1px solid #e1e8ee;border-radius:10px;padding:10px 12px}
+.req h5{margin:0 0 6px;font-size:14px;color:#4a6358}
+.req div{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0}
+.req div b{font-size:17px}
+.warn{background:#fff1e6;color:#b44a12;border-radius:6px;padding:4px 8px!important;font-weight:700}
+.rbtn{background:#f26b3a;color:#fff;border:0;border-radius:10px;min-height:44px;font:inherit;font-weight:800;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.rlist{display:flex;flex-direction:column}
+.rlist a{display:flex;justify-content:space-between;padding:10px 2px;border-top:1px solid #eef2f5;text-decoration:none;font-weight:700;font-size:14px}
+.rp ul{margin:0;padding-left:18px;font-size:14px;color:#33475b}
+.rp li{margin-bottom:4px}
+.dnote{color:#93b3a5;font-size:13px;margin-top:10px}
+@media(max-width:1100px){.app{grid-template-columns:minmax(0,1fr) 300px}.side{display:none}}
+@media(max-width:820px){.app{grid-template-columns:1fr}.rp{border-left:0;border-top:1px solid #e1e8ee}}
+</style>
+<section class="band" id="office">
+  <div class="wrap">
+    <div class="app">
+      <aside class="side" aria-label="Office menu">
+        <div class="lg"><svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#145240"/><circle cx="20" cy="20" r="12" fill="none" stroke="#34c99a" stroke-width="3"/><path d="M14 20.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><div>AOC<small>QA Office</small></div></div>
+        <a class="on" href="#office"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3z"/></svg>Virtual office</a>
+        <a href="discovery.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg>Discovery demo</a>
+        <a href="#finder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Plan finder</a>
+        <a href="#tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 6l4 4-10 10H4v-4z"/></svg>Our tools</a>
+        <a href="#privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Data privacy</a>
+        <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16v12H4z M4 7l8 6 8-6"/></svg>Contact</a>
+        <div class="me"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#34c99a"/><text x="20" y="26" text-anchor="middle" font-size="16" font-weight="800" fill="#0d3b2e" font-family="Manrope,sans-serif">You</text></svg><div><b>Your startup</b><span>Demo view</span></div></div>
+      </aside>
+      <div class="main">
+        <div class="top"><h3>Virtual office</h3><span class="demo">DEMO</span><a class="newt" href="#finder">+ Start assessment</a></div>
+        <div class="stats" id="stats"></div>
+        <div class="scene" id="scn"><img src="office.jpg" width="1254" height="1254" alt="AOC QA office: six people working at desks in a bright open-plan office with plants, a glass meeting room and a lounge. Select a name to see that step."></div>
+        <div class="act"><h4>Recent activity</h4><div id="log"></div></div>
+      </div>
+      <aside class="rp" aria-live="polite" id="rp"></aside>
+    </div>
+    <p class="dnote">Demo with sample data from a fictional startup. Your own office starts when you run an assessment.</p>
+  </div>
+</section>
+
+<style>
+#privacy{background:var(--soft)}
+.pv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.pc{background:var(--bg);border-radius:16px;padding:22px}
+.pc h3{font-size:20px;margin-bottom:8px}
+.pc p{color:var(--mut);margin:0}
+.pc svg{width:40px;height:40px;margin-bottom:12px}
+</style>
+<section class="band" id="privacy">
+  <div class="wrap">
+    <h2>Your code and data stay with you</h2>
+    <p class="lead">Our tools are built for teams that can't send their product or customer data to someone else's servers.</p>
+    <div class="pv">
+      <div class="pc"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#34c99a" opacity=".18"/><path d="M12 18v-4a8 8 0 0 1 16 0v4 M10 18h20v14H10z" fill="none" stroke="#0b7a5a" stroke-width="2.4" stroke-linejoin="round"/></svg><h3>Runs on your machines</h3><p>Every tool runs locally or in your own CI. Nothing is uploaded to us or anyone else.</p></div>
+      <div class="pc"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#34c99a" opacity=".18"/><path d="M10 20h20 M10 13h20 M10 27h12" fill="none" stroke="#0b7a5a" stroke-width="2.4" stroke-linecap="round"/></svg><h3>No AI, no surprises</h3><p>Rule-based analysis gives the same result every run, with no AI services and no usage fees.</p></div>
+      <div class="pc"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#34c99a" opacity=".18"/><path d="M20 8a12 12 0 1 0 .01 0 M14 20h12" fill="none" stroke="#0b7a5a" stroke-width="2.4" stroke-linecap="round"/></svg><h3>Read-only by default</h3><p>Scans look at your app without clicking anything that saves, deletes or pays. We recommend running them on staging.</p></div>
+      <div class="pc"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#34c99a" opacity=".18"/><path d="M14 22l6 6 6-6 M20 28V10 M10 32h20" fill="none" stroke="#0b7a5a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>You choose what to share</h3><p>Reports are files you own. Share one with us only if you want our help reading it.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#finder{background:var(--bg)}
+.fz{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:clamp(20px,3vw,40px);align-items:start}
+.q{margin-bottom:18px}
+.q label{display:block;font-weight:700;margin-bottom:6px}
+.q select{width:100%;min-height:46px;font:inherit;font-size:16px;padding:0 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.result{background:var(--soft);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.best{background:var(--navy);color:#fff;border-radius:14px;padding:20px;margin-bottom:16px}
+.best small{color:var(--teal);font-weight:700;font-size:14px}
+.best h3{font-size:clamp(22px,2.4vw,28px);margin:4px 0 8px;color:#fff}
+.best p{color:#cfe5db}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.kv div{background:#124a39;border-radius:10px;padding:10px 12px}
+.kv span{display:block;color:#93b3a5;font-size:13px}
+.kv b{font-size:16px}
+.best ul{margin:8px 0 0;padding-left:20px;color:#e8f0f6}
+.alt{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.alt h4{margin:0;font-size:17px}
+.alt p{margin:0;color:var(--mut);grid-column:1/-1}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;align-self:center;width:120px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.note{color:var(--mut);font-size:14px;margin-top:12px}
+@media(max-width:860px){.fz{grid-template-columns:1fr}.kv{grid-template-columns:1fr}}
+</style>
+<section class="band" id="finder">
+  <div class="wrap">
+    <h2>Find your QA plan</h2>
+    <p class="lead">Answer five questions. The office compares the usual ways a startup handles testing and ranks them for your situation, with cost and upkeep side by side.</p>
+    <div class="fz">
+      <form id="qf" onsubmit="return false">
+        <div class="q"><label for="devs">How many developers do you have?</label>
+          <select id="devs"><option value="1">1–3</option><option value="2" selected>4–10</option><option value="3">11–30</option><option value="4">More than 30</option></select></div>
+        <div class="q"><label for="qa">How many people work on QA today?</label>
+          <select id="qa"><option value="0" selected>Nobody, developers test</option><option value="1">One person</option><option value="2">Two or more</option></select></div>
+        <div class="q"><label for="budget">What can you spend on QA?</label>
+          <select id="budget"><option value="1">As little as possible</option><option value="2" selected>Some budget for tools or part-time help</option><option value="3">Enough for a dedicated QA role</option></select></div>
+        <div class="q"><label for="rel">How often do you release?</label>
+          <select id="rel"><option value="1">Monthly or less</option><option value="2" selected>Every week or two</option><option value="3">Daily or several times a week</option></select></div>
+        <div class="q"><label for="prod">What are you building?</label>
+          <select id="prod"><option value="web" selected>Web app</option><option value="api">Web app with a public API</option><option value="mobile">Web and mobile apps</option></select></div>
+      </form>
+      <div class="result" aria-live="polite">
+        <div class="best" id="best"></div>
+        <div id="alts"></div>
+        <p class="note">A rough guide to start the conversation. Cost and upkeep are relative, and we confirm everything after looking at your product.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#tools{background:var(--soft)}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
+.tool{background:var(--bg);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.tool h3{font-size:22px;margin-bottom:4px}
+.st{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--line);margin-bottom:12px;align-self:flex-start}
+.st.live{background:#34c99a;color:#0d3b2e}
+.tool p{color:var(--mut)}
+.term{background:#082a20;color:#d7e4ee;border-radius:12px;padding:14px 16px;font:13.5px/1.7 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;margin:6px 0 12px}
+.term .c{color:#34c99a}.term .m{color:#93b3a5}
+.how{margin:0;padding-left:20px}
+.how li{margin-bottom:6px}
+.tool a{color:var(--link);font-weight:700}
+.copy{align-self:flex-start;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;margin-bottom:12px}
+</style>
+<section class="band" id="tools">
+  <div class="wrap">
+    <h2>Our own tools, handed over with instructions</h2>
+    <p class="lead">When one of our tools solves a problem in your setup, we add it to your project and show your team how to run it. Here is how each one is used.</p>
+    <div class="tg">
+      <div class="tool">
+        <h3>QA Discovery</h3><span class="st">Demo available</span>
+        <p>Scans your app read-only on your own machine and maps its pages, forms and actions. It shows which critical actions, such as delete, publish or payment, no test touches yet, and how testable each screen is.</p>
+        <ol class="how">
+          <li>Run it against your staging app, or point it at your existing Playwright traces.</li>
+          <li>Open the HTML report it writes to your project.</li>
+          <li>Start with the untested critical actions at the top of the list.</li>
+        </ol>
+        <p><a class="btn p" href="discovery.html" style="color:#0d3b2e">Try the demo</a></p>
+        <p class="note">Rule-based, no AI and nothing leaves your environment. The demo runs entirely in your browser.</p>
+      </div>
+      <div class="tool">
+        <h3>testid-scan</h3><span class="st live">Open source · on npm</span>
+        <p>Scans Angular, React and Vue code and lists UI elements that automated tests can't find reliably, with suggested test IDs and Playwright locators. Runs locally and never changes your files.</p>
+        <div class="term" id="t1"><div><span class="c">$</span> npx testid-scan src</div><div><span class="c">$</span> npx testid-scan src --locators</div><div><span class="c">$</span> npx testid-scan src --baseline testid-baseline.json --update-baseline</div><div><span class="c">$</span> npx testid-scan src --baseline testid-baseline.json --fail-on-todo</div></div>
+        <button class="copy" data-t="t1" type="button">Copy commands</button>
+        <ol class="how">
+          <li>Run the first command in your front-end project. It writes <code>testid-status.md</code> with issues by file and line.</li>
+          <li>Add <code>--locators</code> to see the recommended Playwright locators.</li>
+          <li>Save today's findings as a baseline, then use <code>--fail-on-todo</code> in CI so builds fail only on new issues.</li>
+        </ol>
+        <p style="margin-top:12px"><a href="https://github.com/muratgurses-dev/testid-scan">Source and docs on GitHub</a></p>
+      </div>
+      <div class="tool">
+        <h3>flaky-scan</h3><span class="st">In development</span>
+        <p>Reads Playwright traces and test code and points to the likely cause of tests that pass one day and fail the next, such as waiting on the wrong signal or fixed timeouts.</p>
+        <ol class="how">
+          <li>Turn on Playwright traces for failed runs.</li>
+          <li>Run flaky-scan on the traces and test folder after a CI run.</li>
+          <li>Fix the reported cause instead of adding retries.</li>
+        </ol>
+        <p class="note">We add it to client projects as part of setup while it is being finished.</p>
+      </div>
+      <div class="tool">
+        <h3>Bug triage</h3><span class="st">In development</span>
+        <p>Sorts each failed test into a real product bug, a test problem or an environment issue, so the right person picks it up and real regressions stand out.</p>
+        <ol class="how">
+          <li>Point it at your test results after each pipeline run.</li>
+          <li>Review the sorted list in the report, not raw logs.</li>
+          <li>Send product bugs to developers and test issues to whoever owns the tests.</li>
+        </ol>
+        <p class="note">We add it to client projects as part of setup while it is being finished.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#about{background:var(--bg)}
+#about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}
+.fact{background:var(--soft);border-radius:14px;padding:18px}
+.fact span{display:block;color:var(--mut);font-size:14px}
+.fact strong{font-size:22px}
+@media(max-width:820px){#about .wrap{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about">
+  <div class="wrap">
+    <div>
+      <h2>About us</h2>
+      <p>AOC Digital Commerce started in 2019 working on digital commerce platforms. We kept meeting the same problem at young companies: testing was either skipped, or set up in a way the team couldn't afford to keep running. Our QA office is how we fix that, one startup at a time.</p>
+      <p>The company is led by founder and CTO <strong>Nathan Gurses</strong>, a senior QA automation engineer with more than nine years of experience testing web applications, APIs and data for banking, payments and e-commerce. He reviews every plan the office produces.</p>
+      <p>Every recommendation comes from experienced people, not a black box. Our tools are rule-based, run locally and give the same result every time.</p>
+    </div>
+    <div>
+    <img src="coach-scene.jpg" width="1254" height="1254" alt="A QA consultant explains a bar chart on a wall screen to three members of a startup team at a table with laptops" style="width:100%;height:auto;border-radius:18px;margin-bottom:16px">
+    <div class="facts">
+      <div class="fact"><span>Founded</span><strong>2019</strong></div>
+      <div class="fact"><span>Based in</span><strong>Toronto, ON</strong></div>
+      <div class="fact"><span>Who we help</span><strong>Startups</strong></div>
+      <div class="fact"><span>What we set up</span><strong>QA that fits the budget</strong></div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contact{background:var(--navy);color:#fff;text-align:center}
+#contact p{color:#cfe5db;max-width:36em;margin-inline:auto}
+.cf{max-width:560px;margin:18px auto 22px;text-align:left;display:grid;gap:6px}.cf label{font-weight:700;margin-top:8px}.cf input,.cf textarea{width:100%;font:inherit;font-size:16px;padding:12px;border-radius:10px;border:1.5px solid #2f6b55;background:#0a2e24;color:#fff}.cf button{justify-self:start;margin-top:12px}.cfnote{font-size:14px;margin:8px 0 0!important}.cfnote a{color:#9de6c6}
+.mail{display:inline-block;font-size:clamp(20px,3vw,28px);font-weight:800;color:var(--teal);margin:8px 0 18px;overflow-wrap:anywhere}
+footer{background:#06231b;color:#93b3a5;font-size:14px;padding:22px max(5vw,16px)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<section class="band" id="contact">
+  <div class="wrap">
+    <h2>Tell us about your startup</h2>
+    <p>Send us your plan finder result, or just a few lines about your product and team, and we'll walk you through the options.</p>
+    <form class="cf" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+      <label for="cf-name">Name</label><input id="cf-name" name="name" required autocomplete="name">
+      <label for="cf-email">Email</label><input id="cf-email" name="email" type="email" required autocomplete="email">
+      <label for="cf-company">Company</label><input id="cf-company" name="company" autocomplete="organization">
+      <label for="cf-msg">About your product and team</label><textarea id="cf-msg" name="message" rows="5" required></textarea>
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+      <button class="btn p" type="submit">Send message</button>
+      <p class="cfnote">By sending this form you agree to our <a href="privacy.html">privacy policy</a>. Prefer email? Write to <a href="mailto:info@aocdigital.ca">info@aocdigital.ca</a>.</p>
+    </form>
+    <div><a class="btn p" href="https://www.linkedin.com/company/aoc-digital-commerce/">Follow us on LinkedIn</a></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>© 2019–2026 AOC Digital Commerce · Toronto, Ontario</span>
+    <span>QA setup for startups · <a href="privacy.html" style="color:inherit">Privacy</a> · <a href="mailto:info@aocdigital.ca" style="color:inherit">info@aocdigital.ca</a></span>
+  </div>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const agents=[
+ {id:"advisor",name:"QA Advisor",role:"Learns about your startup",col:"#34c99a",st:"done",
+  req:[["Team","6 developers, no QA"],["Releases","Every week"],["Risk","Payments and user accounts"]],warn:"Budget range not set yet",btn:["Answer the questions","#finder"],
+  desc:"Starts every project by asking about your product, your team, how often you release and what you can spend.",
+  list:["Asks the questions a QA lead would ask on day one","Looks at your product, stack and current testing","Notes the risks that matter most","Hands a clear brief to the next step"]},
+ {id:"budget",name:"Budget Analyst",role:"Compares cost and upkeep",col:"#ffc857",st:"review",
+  req:[["Option A","Developer-owned · $"],["Option B","Part-time QA · $$"],["Upkeep","About 3 h a week"]],warn:"Waiting for your choice",btn:["Compare the options","#finder"],
+  desc:"Compares the realistic ways you could handle testing, and what each costs to set up and keep running.",
+  list:["Compares developer-owned testing, part-time QA and a QA hire","Counts upkeep, not just setup","Favours free and open-source tools","Shows the trade-offs side by side"]},
+ {id:"architect",name:"Stack Architect",role:"Picks the tools",col:"#7cc7ff",st:"working",
+  req:[["UI tests","Playwright"],["API tests","Postman"],["CI","GitHub Actions"]],warn:"",btn:["See the tools","#tools"],
+  desc:"Chooses the testing tools that fit your stack, your team's skills and your budget.",
+  list:["Matches tools to your languages and frameworks","Prefers tools your team can learn quickly","Plans what runs on every change and what runs nightly","Avoids paid tools unless they clearly save time"]},
+ {id:"engineer",name:"Setup Engineer",role:"Builds it into your repo",col:"#b59cff",st:"working",
+  req:[["Framework","Created"],["Pipeline","Running on pull requests"],["Smoke tests","8 of 12 written"]],warn:"",btn:["How setup works","#tools"],
+  desc:"Sets up the test framework, the pipeline and the first tests inside your own repository.",
+  list:["Creates the framework and first smoke tests","Wires the tests into your CI","Adds our tools where they help","Everything lives in your code"]},
+ {id:"coach",name:"QA Coach",role:"Shows your team how",col:"#ff8fa3",st:"waiting",
+  req:[["Guide","Draft ready"],["Walkthrough","Not booked yet"],["Attendees","Your developers"]],warn:"Starts after setup",btn:["Talk to us","#contact"],
+  desc:"Makes sure your team can run and maintain the setup without us.",
+  list:["Writes a short guide for adding and fixing tests","Walks your team through a real example","Explains how to read results","Answers questions after hand-over"]},
+ {id:"monitor",name:"Quality Monitor",role:"Watches the test runs",col:"#7be08f",st:"available",
+  req:[["Last run","142 passed, 3 failed"],["Real bugs","1"],["Flaky tests","1 flagged"]],warn:"",btn:["See bug triage","#tools"],
+  desc:"Keeps an eye on test runs after setup and sorts failures so real problems stand out.",
+  list:["Sorts failures into product bugs, test problems and environment issues","Flags flaky tests and their likely cause","Sends a plain-language summary","Optional ongoing help"]}
+];
+const ST={done:["Done","#e3f6ef","#1f7a55"],working:["Working","#e4f1ff","#1f5f99"],review:["Awaiting your review","#fff1e6","#b44a12"],waiting:["Up next","#eef1f4","#4a6358"],available:["Available","#eafbe9","#2e7d32"]};
+const n=k=>agents.filter(a=>a.st===k).length;
+$('stats').innerHTML=`<span><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><circle cx="5" cy="4" r="3" fill="#4a6358"/><circle cx="11" cy="4" r="3" fill="#4a6358"/><path d="M0 12c0-3 3-5 5-5s5 2 5 5M6 12c0-3 3-5 5-5s5 2 5 5" fill="#4a6358"/></svg> 6 steps</span><span><i style="background:#1f5f99"></i>${n('working')} working</span><span><i style="background:#2e7d32"></i>${n('available')+n('done')} available</span><span><i style="background:#f26b3a"></i>${n('review')} awaiting your review</span>`;
+const log=[["14:32","Stack Architect picked Playwright and Postman for the demo startup."],["14:28","Budget Analyst sent two options for your review."],["14:10","QA Advisor finished the startup brief."]];
+$('log').innerHTML=log.map(([t,x])=>`<div><span>${t}</span><p style="margin:0">${x.replace(/^([A-Z][a-zA-Z]+ [A-Z][a-zA-Z]+)/,'<b>$1</b>')}</p></div>`).join('');
+
+/* office photo pins */
+const skin=["#f1c7a5","#8d5a3b","#e0ac83","#c68a62","#f6d5bb","#a8704c"],hair=["#3b2a20","#141414","#6b3d22","#2b2b2b","#c99b5b","#1d1d1d"];
+const POS=[[35,32],[66,34],[28,44],[82,46],[13,52],[55,58]];
+$('scn').insertAdjacentHTML('beforeend',agents.map((a,i)=>`<button class="pin prs" type="button" id="p-${a.id}" data-id="${a.id}" style="left:${POS[i][0]}%;top:${POS[i][1]}%"><i style="background:${ST[a.st][2]}"></i>${a.name}</button>`).join(''));
+
+const icon={Team:'M4 18c0-3 3-5 6-5s6 2 6 5M10 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6',def:'M5 12l4 4 10-10'};
+function show(id){
+  const i=agents.findIndex(x=>x.id===id),a=agents[i],s=ST[a.st];
+  $('rp').innerHTML=`<div class="who"><img src="avatar-${i}.jpg" alt="" width="64" height="64" style="border-color:${a.col}"><div><h4>${a.name}</h4><p>Step ${i+1} of 6 · ${a.role}</p><span class="pill" style="background:${s[1]};color:${s[2]}">${s[0]}</span></div></div>
+  <div class="req"><h5>Current work · demo startup</h5>${a.req.map(([k,v])=>`<div><span style="color:#6b7f92;min-width:84px">${k}</span><b style="font-size:14px">${v}</b></div>`).join('')}${a.warn?`<div class="warn">${a.warn}</div>`:''}</div>
+  <a class="rbtn" href="${a.btn[1]}">${a.btn[0]}</a>
+  <div><p style="margin:0 0 6px;color:#33475b;font-size:14px">${a.desc}</p><ul>${a.list.map(l=>`<li>${l}</li>`).join('')}</ul></div>
+  <div class="rlist"><a href="#finder">Pending approvals <span>›</span></a><a href="#tools">Reports <span>›</span></a><a href="#contact">Talk to a person <span>›</span></a></div>`;
+  agents.forEach(x=>$('p-'+x.id).classList.toggle('on',x.id===id));
+}
+document.querySelectorAll('.prs').forEach(el=>{
+  el.addEventListener('click',()=>show(el.dataset.id));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();show(el.dataset.id)}});
+});
+show('budget');
+
+const plans={
+ manual:{name:"Manual checklist with smoke automation",who:"Developers, with a shared checklist",cost:1,upkeep:"1–2 h a week",
+  desc:"For very early products that change every week. A short release checklist plus a handful of automated smoke tests on the flows that must never break.",
+  items:["Release checklist for sign-up, login and payment","5 to 15 Playwright smoke tests in CI","testid-scan to keep new screens testable"]},
+ dev:{name:"Developer-owned automation",who:"Your developers, using our templates",cost:1,upkeep:"2–4 h a week",
+  desc:"No QA hire. We set up the framework, the first tests and the pipeline, and developers add tests as they build.",
+  items:["Playwright framework and examples in your repo","Tests run on every pull request","testid-scan baseline so builds fail only on new issues","A short guide for writing and fixing tests"]},
+ part:{name:"Part-time QA with an automation base",who:"A part-time or contract tester, plus developers",cost:2,upkeep:"About one day a week",
+  desc:"We build the automation base, and a part-time tester keeps it current, tests new features by hand and reports bugs clearly.",
+  items:["Automation base for UI and API","Test cases kept in a simple test management tool","Failure sorting so the tester sees real regressions first","Hand-over session for the tester"]},
+ lead:{name:"In-house QA lead with a full pipeline",who:"A dedicated QA person, supported by developers",cost:3,upkeep:"Part of the QA role",
+  desc:"For teams shipping often with real money or data at stake. A full pipeline with quality gates, dashboards and failure triage, owned by your QA lead.",
+  items:["UI, API and data tests with quality gates between environments","Dashboard anyone on the team can read","Bug triage and flaky test checks on every run","Coaching for the QA lead on the whole setup"]}
+};
+const vals=()=>({d:+$('devs').value,q:+$('qa').value,b:+$('budget').value,r:+$('rel').value,p:$('prod').value});
+function score(v){
+  return {
+   manual:(v.r===1?3:0)+(v.d===1?2:0)+(v.b===1?2:0)-(v.r===3?3:0)-(v.d>=3?2:0),
+   dev:(v.q===0?3:0)+(v.b===1?2:v.b===2?1:0)+(v.d<=2?2:0)+(v.r>=2?1:0)-(v.d>=4?2:0),
+   part:(v.b===2?3:0)+(v.q===1?3:0)+(v.d===2||v.d===3?2:0)+(v.r===2?1:0),
+   lead:(v.b===3?3:0)+(v.q===2?3:0)+(v.d>=3?3:0)+(v.r===3?2:0)-(v.b===1?3:0)
+  };
+}
+const money=n=>"$".repeat(n);
+function render(){
+  const v=vals(),s=score(v);
+  const order=Object.keys(plans).sort((a,b)=>s[b]-s[a]);
+  const top=plans[order[0]];
+  const extra=[];
+  if(v.p==='api')extra.push("API tests with Postman or Playwright, run on every change");
+  if(v.p==='mobile')extra.push("Mobile smoke tests on the main flows, run before each store release");
+  $('best').innerHTML=`<small>Best fit for you</small><h3>${top.name}</h3><p>${top.desc}</p>
+   <div class="kv"><div><span>Who tests</span><b>${top.who}</b></div><div><span>Relative cost</span><b>${money(top.cost)}</b></div><div><span>Upkeep</span><b>${top.upkeep}</b></div></div>
+   <ul>${top.items.concat(extra).map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  const max=Math.max(...order.map(k=>s[k]),1);
+  $('alts').innerHTML=order.slice(1).map(k=>{const p=plans[k];const w=Math.max(8,Math.round(100*Math.max(s[k],0)/max));
+   return `<div class="alt"><h4>${p.name}</h4><div class="bar" aria-label="Fit ${w} percent"><i style="width:${w}%"></i></div><p>${money(p.cost)} · upkeep ${p.upkeep[0].toLowerCase()+p.upkeep.slice(1)}. ${p.who}.</p></div>`}).join('');
+}
+['devs','qa','budget','rel','prod'].forEach(id=>$(id).addEventListener('change',render));
+render();
+
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=[...$(b.dataset.t).querySelectorAll('div')].map(d=>d.textContent.replace(/^\$\s*/,'')).join('\n');
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied'}catch(e){b.textContent='Select and copy the text above'}
+  setTimeout(()=>b.textContent='Copy commands',2000);
+}));
+}
+</script>
+</body>
+</html>
