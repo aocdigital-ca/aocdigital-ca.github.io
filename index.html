@@ -259,7 +259,7 @@ nav a:hover{opacity:1;color:var(--teal)}
     <p class="lead">Four steps from the first conversation to a QA setup your team can run on its own.</p>
     <ol class="steps">
       <li><h3>Short intro call</h3><p>We talk about your product, your team, how often you release and what you can spend. You leave the call with a first idea of the options.</p></li>
-      <li><h3>Review</h3><p>We look at your app, your repository and your pipeline. If you want, we run QA Discovery on your staging app to see what is not tested yet.</p></li>
+      <li><h3>Review</h3><p>We look at your app, your repository and your pipeline. If you want, we run QA Discovery on your staging app to map its pages, forms and critical actions.</p></li>
       <li><h3>Setup</h3><p>We set up the framework, the first tests for your most important flows and the pipeline, in your repository and on your own CI.</p></li>
       <li><h3>Hand-over</h3><p>Your team gets a short guide and a walkthrough, so developers or your tester can add and fix tests without us.</p></li>
     </ol>
@@ -288,11 +288,11 @@ nav a:hover{opacity:1;color:var(--teal)}
     <div class="tg">
       <div class="tool">
         <h3>QA Discovery</h3><span class="st">Demo available</span>
-        <p>Scans your app read-only on your own machine and maps its pages, forms and actions. It shows which critical actions, such as delete, publish or payment, no test touches yet, and how testable each screen is.</p>
+        <p>Scans your staging app read-only on your own machine and maps its pages, forms and actions. It flags critical actions, such as delete, publish or payment, for coverage review, checks how reliably tests can find each element, runs accessibility checks and writes a starter Playwright test project.</p>
         <ol class="how">
-          <li>Run it against your staging app, or point it at your existing Playwright traces.</li>
+          <li>Run it against your staging app with a limited test user.</li>
           <li>Open the HTML report it writes to your project.</li>
-          <li>Start with the untested critical actions at the top of the list.</li>
+          <li>Review the critical actions at the top of the list and add the expected results to the generated tests.</li>
         </ol>
         <p><a class="btn p" href="discovery.html" style="color:#0d3b2e">Try the demo</a></p>
         <p class="note">Rule-based, no AI and nothing leaves your environment. The demo runs entirely in your browser.</p>
