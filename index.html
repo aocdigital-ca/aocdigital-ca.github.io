@@ -70,8 +70,8 @@ nav a:hover{opacity:1;color:var(--teal)}
     <nav aria-label="Main" id="mainnav">
       <a href="#office">QA office</a>
       <a href="#finder">Plan finder</a>
-      <a href="#samples">Samples</a><a href="#how">How we work</a>
-      <a href="#tools">Our tools</a>
+      <a href="#how">How we work</a>
+      <a href="#projects">Projects</a>
       <a href="insights.html">Insights</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
@@ -267,26 +267,7 @@ nav a:hover{opacity:1;color:var(--teal)}
 #how h3{font-size:19px;margin-bottom:6px}
 #how .steps p{color:var(--mut);margin:0}
 </style>
-<section class="band" id="samples">
-  <div class="wrap">
-    <h2>Sample projects</h2>
-    <p class="lead">Three fictional apps we had built with problems hidden in them, then scanned and tested the way we would test yours. They are not client work; the results are real runs.</p>
-    <div class="sp-bar"><a href="samples/index.html">All results →</a><span class="sp-nav"><button type="button" id="sp-prev" aria-label="Previous sample">‹</button><button type="button" id="sp-next" aria-label="Next sample">›</button></span></div>
-    <ul class="sp-strip" id="sp-strip" tabindex="0" aria-label="Sample projects"><li class="sp-card"><a class="sp-shot" href="samples/index.html#brindlebill"><img src="samples/shots/brindlebill.jpg" width="720" height="450" alt="Home page of the Brindlebill sample app" loading="lazy"></a>
-<div class="sp-body"><p class="sp-kind">Sample project · Invoicing</p><h3>Brindlebill</h3>
-<dl class="sp-stats"><div><dt>Tests passed</dt><dd>7/8</dd></div><div><dt>Hidden issues found</dt><dd>2/4</dd></div><div><dt>Scan findings</dt><dd>19</dd></div></dl>
-<p class="sp-bug"><b>Bug caught:</b> Discount applied after tax</p>
-<p class="sp-links"><a href="samples/index.html#brindlebill">See results</a><a href="samples/brindlebill/index.html">Open the app</a></p></div></li><li class="sp-card"><a class="sp-shot" href="samples/index.html#willowwake-physio"><img src="samples/shots/willowwake-physio.jpg" width="720" height="450" alt="Home page of the Willowwake Physio sample app" loading="lazy"></a>
-<div class="sp-body"><p class="sp-kind">Sample project · Clinic booking</p><h3>Willowwake Physio</h3>
-<dl class="sp-stats"><div><dt>Tests passed</dt><dd>6/7</dd></div><div><dt>Hidden issues found</dt><dd>4/4</dd></div><div><dt>Scan findings</dt><dd>17</dd></div></dl>
-<p class="sp-bug"><b>Bug caught:</b> Past time slots bookable today</p>
-<p class="sp-links"><a href="samples/index.html#willowwake-physio">See results</a><a href="samples/willowwake-physio/index.html">Open the app</a></p></div></li><li class="sp-card"><a class="sp-shot" href="samples/index.html#pedal-co"><img src="samples/shots/pedal-co.jpg" width="720" height="450" alt="Home page of the Pedal & Co sample app" loading="lazy"></a>
-<div class="sp-body"><p class="sp-kind">Sample project · Bike rentals</p><h3>Pedal &amp; Co</h3>
-<dl class="sp-stats"><div><dt>Tests passed</dt><dd>8/9</dd></div><div><dt>Hidden issues found</dt><dd>4/5</dd></div><div><dt>Scan findings</dt><dd>11</dd></div></dl>
-<p class="sp-bug"><b>Bug caught:</b> Promo code stacks when applied twice</p>
-<p class="sp-links"><a href="samples/index.html#pedal-co">See results</a><a href="samples/pedal-co/index.html">Open the app</a></p></div></li></ul>
-  </div>
-</section>
+
 <section class="band" id="how">
   <div class="wrap">
     <h2>How we work</h2>
@@ -301,7 +282,10 @@ nav a:hover{opacity:1;color:var(--teal)}
 </section>
 
 <style>
-#tools{background:var(--soft)}
+#projects{background:var(--soft)}
+#projects .tg{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.pj-kind{margin:0 0 4px;font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--tealdk)}
+.tool .pj-req{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--line);font-weight:700;color:var(--ink)}
 .tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px}
 .tool{background:var(--bg);border-radius:16px;padding:24px;display:flex;flex-direction:column}
 .tool h3{font-size:22px;margin-bottom:4px}
@@ -315,55 +299,51 @@ nav a:hover{opacity:1;color:var(--teal)}
 .tool a{color:var(--link);font-weight:700}
 .copy{align-self:flex-start;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;margin-bottom:12px}
 </style>
-<section class="band" id="tools">
+<section class="band" id="projects">
   <div class="wrap">
-    <h2>Our own tools, handed over with instructions</h2>
-    <p class="lead">When one of our tools solves a problem in your setup, we add it to your project and show your team how to run it. Here is how each one is used.</p>
+    <h2>Projects</h2>
+    <p class="lead">Tools we built for our own QA work. We set them up in client projects as part of an engagement and show your team how to use them. Ask us if one of them fits your setup.</p>
     <div class="tg">
       <div class="tool">
-        <h3>QA Discovery</h3><span class="st">Demo available</span>
-        <p>Scans your staging app read-only on your own machine and maps its pages, forms and actions. It flags critical actions, such as delete, publish or payment, for coverage review, checks how reliably tests can find each element, runs accessibility checks and writes a starter Playwright test project.</p>
-        <ol class="how">
-          <li>Run it against your staging app with a limited test user.</li>
-          <li>Open the HTML report it writes to your project.</li>
-          <li>Review the critical actions at the top of the list and add the expected results to the generated tests.</li>
-        </ol>
-        <p><a class="btn p" href="qa-demo.html" style="color:#0d3b2e">See the live demo</a></p>
-        <p class="note">Rule-based, no AI and no AI service receives your scan. The demo runs entirely in your browser.</p>
+        <p class="pj-kind">Tool · Application scan</p>
+        <h3>QA Discovery</h3>
+        <p>Maps the pages, forms and actions of a staging app, flags critical actions such as payments or deletions for coverage review, runs accessibility checks and writes a starter Playwright test project.</p>
+        <p class="pj-req">Available to clients on request</p>
       </div>
       <div class="tool">
-        <h3>testid-scan</h3><span class="st live">Open source · on npm</span>
-        <p>Scans Angular, React and Vue code and lists UI elements that automated tests can't find reliably, with suggested test IDs and Playwright locators. Runs locally and leaves your application source unchanged.</p>
-        <div class="term" id="t1"><div><span class="c">$</span> npx testid-scan src</div><div><span class="c">$</span> npx testid-scan src --locators</div><div><span class="c">$</span> npx testid-scan src --baseline testid-baseline.json --update-baseline</div><div><span class="c">$</span> npx testid-scan src --baseline testid-baseline.json --fail-on-todo</div></div>
-        <button class="copy" data-t="t1" type="button">Copy commands</button>
-        <ol class="how">
-          <li>Run the first command in your front-end project. It writes <code>testid-status.md</code> with issues by file and line.</li>
-          <li>Add <code>--locators</code> to see the recommended Playwright locators.</li>
-          <li>Save today's findings as a baseline, then use <code>--fail-on-todo</code> in CI so builds fail only on new issues.</li>
-        </ol>
-        <p style="margin-top:12px"><a href="https://github.com/muratgurses-dev/testid-scan">Source and docs on GitHub</a></p>
+        <p class="pj-kind">Tool · Code scan</p>
+        <h3>testid-scan</h3>
+        <p>Reads Angular, React and Vue code and lists the UI elements that automated tests cannot find reliably, with suggested test IDs and Playwright locators.</p>
+        <p class="pj-req">Available to clients on request</p>
       </div>
       <div class="tool">
-        <h3>flaky-scan</h3><span class="st">In development</span>
-        <p>Reads Playwright traces and test code and points to the likely cause of tests that pass one day and fail the next, such as waiting on the wrong signal or fixed timeouts.</p>
-        <ol class="how">
-          <li>Turn on Playwright traces for failed runs.</li>
-          <li>Run flaky-scan on the traces and test folder after a CI run.</li>
-          <li>Fix the reported cause instead of adding retries.</li>
-        </ol>
-        <p class="note">We add it to client projects as part of setup while it is being finished.</p>
+        <p class="pj-kind">Tool · In development</p>
+        <h3>flaky-scan</h3>
+        <p>Points to the likely cause of tests that pass one day and fail the next, such as waiting on the wrong signal or fixed timeouts.</p>
+        <p class="pj-req">Available to clients on request</p>
       </div>
       <div class="tool">
-        <h3>Bug triage</h3><span class="st">In development</span>
-        <p>Sorts each failed test into a real product bug, a test problem or an environment issue, so the right person picks it up and real regressions stand out.</p>
-        <ol class="how">
-          <li>Point it at your test results after each pipeline run.</li>
-          <li>Review the sorted list in the report, not raw logs.</li>
-          <li>Send product bugs to developers and test issues to whoever owns the tests.</li>
-        </ol>
-        <p class="note">We add it to client projects as part of setup while it is being finished.</p>
+        <p class="pj-kind">Tool · In development</p>
+        <h3>Bug triage</h3>
+        <p>Sorts each failed test into a real product bug, a test problem or an environment issue, so the right person picks it up.</p>
+        <p class="pj-req">Available to clients on request</p>
       </div>
     </div>
+    <p style="margin-top:22px"><a class="btn p" href="#contact" style="color:#0d3b2e">Ask about a tool</a></p>
+  </div>
+</section>
+<section class="band" id="samples">
+  <div class="wrap">
+    <h2>Built and tested in-house</h2>
+    <p class="lead">Three apps we built ourselves with problems hidden in them, then tested the way we would test yours. They are not client work.</p>
+    <div class="sp-bar"><span></span><span class="sp-nav"><button type="button" id="sp-prev" aria-label="Previous project">‹</button><button type="button" id="sp-next" aria-label="Next project">›</button></span></div>
+    <ul class="sp-strip" id="sp-strip" tabindex="0" aria-label="In-house projects"><li class="sp-card"><div class="sp-shot"><img src="samples/shots/brindlebill.jpg" width="720" height="450" alt="Home page of the Brindlebill app" loading="lazy"></div>
+<div class="sp-body"><p class="sp-kind">Invoicing</p><h3>Brindlebill</h3>
+</div></li><li class="sp-card"><div class="sp-shot"><img src="samples/shots/willowwake-physio.jpg" width="720" height="450" alt="Home page of the Willowwake Physio app" loading="lazy"></div>
+<div class="sp-body"><p class="sp-kind">Clinic booking</p><h3>Willowwake Physio</h3>
+</div></li><li class="sp-card"><div class="sp-shot"><img src="samples/shots/pedal-co.jpg" width="720" height="450" alt="Home page of the Pedal & Co app" loading="lazy"></div>
+<div class="sp-body"><p class="sp-kind">Bike rentals</p><h3>Pedal &amp; Co</h3>
+</div></li></ul>
   </div>
 </section>
 
@@ -638,7 +618,7 @@ if(location.hash==='#contact' && new URLSearchParams(location.search).get('reque
 }
 })();
 </script>
-<script src="assistant.js?v=6" defer></script>
+<script src="assistant.js?v=7" defer></script>
 <script>(()=>{const s=document.getElementById('sp-strip');if(!s)return;const p=document.getElementById('sp-prev'),n=document.getElementById('sp-next');const step=()=>s.querySelector('.sp-card').getBoundingClientRect().width+20;const upd=()=>{const over=s.scrollWidth>s.clientWidth+2;p.parentElement.hidden=!over;p.disabled=s.scrollLeft<4;n.disabled=s.scrollLeft+s.clientWidth>=s.scrollWidth-4};p.onclick=()=>s.scrollBy({left:-step()});n.onclick=()=>s.scrollBy({left:step()});s.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd()})()</script>
 </body>
 </html>
