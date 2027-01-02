@@ -204,6 +204,15 @@ footer button,footer a{color:#c9d6df}
 footer button:hover,footer a:hover{color:#4fd1c5}
 footer .legal{color:#9fb3c2;border-top-color:#1f3a52}
 @media(max-width:1279px){nav{background:#0b1f33;border-color:#1f3a52}div.hero{background:linear-gradient(transparent calc(30vw - 55px),#0b1f33 max(125px,30vw))}footer{margin:28px 0 0;padding:20px 5%}}
+
+/* ===== Restore card light sweep (corporate teal tones) and move the pause control ===== */
+.card:before,.case:before{display:block;background:conic-gradient(from var(--angle),#0c7f7500,#14b3a4,#ffffff,#4fd1c5,#0c7f7522 32%,#0c7f7500 50%,#2a8fd6,#4fd1c5,#0c7f7522 85%)}
+.card:nth-child(3n):before{animation-delay:-2s}.card:nth-child(3n+1):before{animation-delay:-4s}
+.card:hover:before{animation-duration:2s}
+.card:after{display:block;background:linear-gradient(90deg,transparent,#14b3a41a,#ffffff99,#4fd1c522,transparent)}
+.case:after{display:block;background:linear-gradient(90deg,transparent,#14b3a414,#ffffff80,transparent);mix-blend-mode:normal}
+.card,.case{border-color:#dbe7e9}
+@media(min-width:1280px){.motion{left:auto;right:2rem;bottom:1rem}}
 </style>
 <header><a class=sprite href="#" aria-label="AOC Digital Toronto"></a><button id=menu aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button><nav aria-label="Main" id=site-nav><a href="#" aria-current="page">Home</a><button onclick="list(0,6)">Solutions ﹀</button><button onclick="list(6,11)">Industries ﹀</button><a href="#cases">Solutions in Action</a><button onclick="show(11)">About</button><button onclick="show(12)">Resources</button><button aria-label="Search" onclick="list(0,13,true)"><svg width="21" height="21" stroke="currentColor" fill="none" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M13 13L20 20"/></svg></button><button class=pill onclick="contact()">Let's Talk</button></nav></header>
 <main><div class=hero><div class="city" role="img" aria-label="Toronto skyline and CN Tower seen from Lake Ontario"></div><article><small style="letter-spacing:0">HEALTHCARE　|　DIGITAL SOLUTIONS　|　PRIVATE AI</small><h1>Digital solutions for<br><span>healthier communities.</span></h1><p>We help healthcare and public-sector teams build secure digital<br class=desktop> services and private AI assistants that keep their data<br class=desktop> in their own environment.</p><div class=actions><a class=pill href="#cards">Explore Our Solutions</a><button class=play onclick="step(0)">See How We Work<br>3 steps</button></div></article><div class="ray" aria-hidden="true"></div><button class=motion id=motion><span aria-hidden=true>❚❚ </span>Pause animation</button></div>
