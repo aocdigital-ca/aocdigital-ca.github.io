@@ -199,3 +199,20 @@ i.svgi svg{width:64%;height:64%}
   #chat-panel{right:12px;left:12px;width:auto;bottom:80px;height:auto;top:70px;max-height:none}
 }
 @media(prefers-reduced-motion:reduce){#chat-launch{transition:none}.msg.typing i{animation:none}}
+
+/* ---------- stronger card light for the light theme ---------- */
+@keyframes sweepOnce{0%{left:-45%}22%{left:135%}100%{left:135%}}
+.card:before,.tile:before{padding:2.5px;background:conic-gradient(from var(--angle),transparent 0 52%,#4fd1c5 64%,#14b3a4 72%,#2a8fd6 80%,#6f7cff 86%,#4fd1c5 92%,transparent 98%)}
+.card:after,.tile:after{display:block;opacity:1;left:-45%;width:38%;background:linear-gradient(90deg,transparent,#4fd1c51f,#4fd1c566,#2a8fd640,transparent);animation:sweepOnce 7s ease-in-out infinite}
+#cards .card:nth-of-type(1):after,.tile:nth-child(1):after{animation-delay:.2s}
+#cards .card:nth-of-type(2):after,.tile:nth-child(2):after{animation-delay:.5s}
+#cards .card:nth-of-type(3):after,.tile:nth-child(3):after{animation-delay:.8s}
+#cards .card:nth-of-type(4):after,.tile:nth-child(4):after{animation-delay:1.1s}
+#cards .card:nth-of-type(5):after,.tile:nth-child(5):after{animation-delay:.5s}
+#cards .card:nth-of-type(6):after,.tile:nth-child(6):after{animation-delay:.8s}
+#cards .card:nth-of-type(7):after,.tile:nth-child(7):after{animation-delay:1.1s}
+#cards .card:nth-of-type(8):after{animation-delay:1.4s}
+.card:hover:after,.tile:hover:after{animation:beam .9s ease-out}
+.card.allcard:after{background:linear-gradient(90deg,transparent,#4fd1c51a,#4fd1c555,transparent)}
+html.paused .card:before,html.paused .card:after,html.paused .case:before,html.paused .case:after,html.paused .tile:before,html.paused .tile:after{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.card:before,.card:after,.tile:before,.tile:after{animation:none}.card:after,.tile:after{opacity:0}}
