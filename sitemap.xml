@@ -1,10 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://aocdigital.ca/</loc></url>
-  <url><loc>https://aocdigital.ca/discovery.html</loc></url>
+  <url><loc>https://aocdigital.ca/about.html</loc></url>
+  <url><loc>https://aocdigital.ca/accessibility.html</loc></url>
+  <url><loc>https://aocdigital.ca/ai-engineering.html</loc></url>
+  <url><loc>https://aocdigital.ca/contact.html</loc></url>
+  <url><loc>https://aocdigital.ca/digital-services-websites.html</loc></url>
+  <url><loc>https://aocdigital.ca/document-accessibility.html</loc></url>
+  <url><loc>https://aocdigital.ca/free-review.html</loc></url>
+  <url><loc>https://aocdigital.ca/industries.html</loc></url>
+  <url><loc>https://aocdigital.ca/meeting-field-assistant.html</loc></url>
   <url><loc>https://aocdigital.ca/privacy.html</loc></url>
-  <url><loc>https://aocdigital.ca/insights.html</loc></url>
-  <url><loc>https://aocdigital.ca/samples/index.html</loc></url>
-  <url><loc>https://aocdigital.ca/qa-demo.html</loc></url>
-  <url><loc>https://aocdigital.ca/qa-discovery-demo.html</loc></url>
+  <url><loc>https://aocdigital.ca/private-ai-assistant.html</loc></url>
+  <url><loc>https://aocdigital.ca/quality-engineering.html</loc></url>
+  <url><loc>https://aocdigital.ca/resources.html</loc></url>
+  <url><loc>https://aocdigital.ca/solutions-in-action.html</loc></url>
+  <url><loc>https://aocdigital.ca/solutions.html</loc></url>
+  <url><loc>https://aocdigital.ca/website-assistant.html</loc></url>
 </urlset>
