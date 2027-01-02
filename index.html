@@ -115,10 +115,21 @@ dialog select{width:100%;padding:12px;background:#031619;border:1px solid teal;c
 .vid{width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block;margin:6px 0 12px}
 .vnote{font-size:14px;color:#a9c3c5}
 details{margin-top:10px;font-size:15px}details summary{cursor:pointer;color:var(--a);font-weight:600}details ol{margin:10px 0 0 20px;line-height:1.6}
+.demo{display:grid;grid-template-columns:1fr 1.55fr;gap:2.6rem;align-items:center;margin:2.4rem 1.5% 1.4rem;padding:0 2.8%}
+.demo h2{font-size:1.87rem;margin:.4rem 0 .7rem}
+.demo p{color:#dfebec;font-size:.95rem;margin:0 0 .8rem}
+.demo ul{margin:0 0 1.2rem;padding-left:1.1rem;color:#dfebec;font-size:.92rem;line-height:1.7}
+.demo .vwrap{position:relative;border-radius:1rem;overflow:hidden;box-shadow:0 0 30px #1bcfff33,0 20px 60px #0009;border:1px solid #71f5e744}
+.demo video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.demo .vnote{font-size:.8rem;color:#a9c3c5;margin-top:.6rem}
+.demo details{font-size:.85rem}
+@media(max-width:1279px){.demo{grid-template-columns:1fr;gap:18px;margin:28px 4% 10px;padding:0}.demo h2{font-size:28px}.demo p,.demo ul{font-size:15px}.demo .vnote,.demo details{font-size:14px}}
 </style>
 <header><a class=sprite href="#" aria-label="AOC Digital Toronto"></a><button id=menu aria-label="Menu" aria-expanded="false" aria-controls="site-nav">☰</button><nav aria-label="Main" id=site-nav><a href="#" aria-current="page">Home</a><button onclick="list(0,6)">Solutions ﹀</button><button onclick="list(6,11)">Industries ﹀</button><a href="#cases">Solutions in Action</a><button onclick="show(11)">About</button><button onclick="show(12)">Resources</button><button aria-label="Search" onclick="list(0,13,true)"><svg width="21" height="21" stroke="currentColor" fill="none" stroke-width="2"><circle cx="8" cy="8" r="6"/><path d="M13 13L20 20"/></svg></button><button class=pill onclick="contact()">Let's Talk</button></nav></header>
 <main><div class=hero><div class="city" role="img" aria-label="Toronto skyline and CN Tower seen from Lake Ontario"></div><article><small style="letter-spacing:0">HEALTHCARE　|　DIGITAL SOLUTIONS　|　PRIVATE AI</small><h1>Digital solutions for<br><span>healthier communities.</span></h1><p>We help healthcare and public-sector teams build secure digital<br class=desktop> services and private AI assistants that keep their data<br class=desktop> in their own environment.</p><div class=actions><a class=pill href="#cards">Explore Our Solutions</a><button class=play onclick="step(0)">See How We Work<br>3 steps</button></div></article><div class="ray" aria-hidden="true"></div><button class=motion id=motion><span aria-hidden=true>❚❚ </span>Pause animation</button></div>
 <section id=cards><div><strong class=label>OUR SOLUTIONS</strong><h2>End-to-end digital services for healthcare, public sector and forward-thinking businesses.</h2></div></section>
+<div class=demo id=demo aria-labelledby=demo-h><div><strong class=label>SEE IT IN ACTION</strong><h2 id=demo-h>Private AI Assistant in 40 seconds</h2><p>Ask questions about your own policies and procedures, and get answers with the exact source, on a server you control.</p><ul><li>Documents are indexed in your environment</li><li>Every answer shows its source page</li><li>Remove a document and it leaves search too</li></ul><button class=pill onclick="contact(data[0][0])">Book a demo</button></div>
+<div><div class=vwrap><video id=homevid muted playsinline loop controls preload=metadata poster="media/private-ai-assistant-poster.jpg" aria-label="Private AI Assistant product demonstration" aria-describedby=hvdesc><source src="media/private-ai-assistant-web.mp4" type="video/mp4"></video></div><p class=vnote>Simulated product demonstration. Silent video; all information is shown as on-screen text.</p><details id=hvdesc><summary>Text description of the video</summary><ol><li>Documents such as a privacy policy, a records retention procedure and a referral guide are shown.</li><li>They are uploaded to a customer-controlled private server and indexed. A public AI cloud is shown as not used.</li><li>A user asks: What is our policy for sharing patient records with another clinic?</li><li>The assistant answers and shows its source: Privacy Policy, section 4.2, page 7. The PDF opens with the paragraph highlighted.</li><li>A document is removed, and its search index is deleted with it.</li><li>The Toronto skyline changes from day to night. Private AI Assistant by AOC Digital. Book a demo at aocdigital.ca.</li></ol></details></div></div>
 <div class=industry id=sectors><strong class=label>Industries We Serve</strong></div>
 <div class=case id=cases><div class="sprite photo" role=img aria-label="Digital service shown on a laptop"></div><div id=copy></div><div class=stats id=stats></div><aside id=dots></aside></div>
 <div class=block id=check><div class=band><div><strong class=label>FREE ACCESSIBILITY REVIEW</strong><p>Not sure if your website meets AODA? We will review your home page and one key page, and email you a short summary.</p></div><button class=pill onclick="checkForm()">Request a free review</button></div></div>
@@ -162,4 +173,10 @@ let timer=null;const still=matchMedia('(prefers-reduced-motion: reduce)').matche
 function play(){timer=setInterval(()=>hero.classList.toggle('night'),8500)}
 if(!still)play();
 motion.onclick=()=>{const p=document.documentElement.classList.toggle('paused');motion.innerHTML=p?'<span aria-hidden=true>▶ </span>Play animation':'<span aria-hidden=true>❚❚ </span>Pause animation';if(p){clearInterval(timer);timer=null}else if(!still)play()}
+
+// Home page demo video: plays muted while visible, never for reduced-motion users, and follows the Pause animation button
+const hv=document.getElementById('homevid');
+let hvSeen=false;
+if(!still&&'IntersectionObserver' in window){new IntersectionObserver(es=>{es.forEach(e=>{hvSeen=e.isIntersecting;if(e.isIntersecting&&!document.documentElement.classList.contains('paused'))hv.play().catch(()=>{});else if(!e.isIntersecting)hv.pause()})},{threshold:.5}).observe(hv)}
+motion.addEventListener('click',()=>{if(document.documentElement.classList.contains('paused'))hv.pause();else if(hvSeen&&!still)hv.play().catch(()=>{})});
 </script></html>
